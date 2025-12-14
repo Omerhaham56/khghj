@@ -1,0 +1,1867 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hero · Elite Concepts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #030303;
+      --gold-50: #fefdf8;
+      --gold-100: #fdf8e3;
+      --gold-200: #f9eec3;
+      --gold-300: #f3e09a;
+      --gold-400: #e9cb67;
+      --gold-500: #d4af37;
+      --gold-600: #b8942d;
+      --gold-700: #967524;
+      --gold-800: #7a5f1f;
+      --gold-900: #654e1c;
+      --text: #f8f8f8;
+      --muted: rgba(255,255,255,0.68);
+      --stroke: rgba(255,255,255,0.07);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', system-ui, sans-serif;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       VARIANT 1 — Architectural Asymmetry
+       Асимметричная премиальная композиция с диагональными
+       линиями, крупной типографикой и floating элементами
+    ═══════════════════════════════════════════════════════ */
+    .variant-1 {
+      min-height: 100vh;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      background: 
+        radial-gradient(ellipse 1200px 800px at 15% 25%, rgba(212, 175, 55, 0.08), transparent 55%),
+        radial-gradient(ellipse 800px 600px at 85% 75%, rgba(243, 224, 154, 0.04), transparent 50%),
+        linear-gradient(135deg, #040404 0%, #0a0a0a 100%);
+    }
+
+    /* Professional grid - more visible */
+    .v1-grid {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.08) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 120% 120% at 50% 50%, black 30%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 120% 120% at 50% 50%, black 30%, transparent 80%);
+      opacity: 1;
+      pointer-events: none;
+    }
+
+    /* Spotlight animation - like a directed lamp */
+    .v1-spotlight {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .v1-spotlight-beam {
+      position: absolute;
+      width: 800px;
+      height: 1200px;
+      background: conic-gradient(
+        from 180deg at 50% 0%,
+        transparent 0deg,
+        rgba(212, 175, 55, 0.15) 12deg,
+        rgba(243, 224, 154, 0.35) 25deg,
+        rgba(212, 175, 55, 0.15) 38deg,
+        transparent 50deg
+      );
+      top: -30%;
+      left: 15%;
+      transform-origin: top center;
+      animation: spotlight-sweep 10s ease-in-out infinite;
+      filter: blur(30px);
+    }
+
+    .v1-spotlight-beam-2 {
+      position: absolute;
+      width: 700px;
+      height: 1000px;
+      background: conic-gradient(
+        from 180deg at 50% 0%,
+        transparent 0deg,
+        rgba(255, 255, 255, 0.08) 8deg,
+        rgba(212, 175, 55, 0.25) 20deg,
+        rgba(255, 255, 255, 0.08) 32deg,
+        transparent 40deg
+      );
+      top: -25%;
+      right: 25%;
+      transform-origin: top center;
+      animation: spotlight-sweep-2 13s ease-in-out infinite;
+      animation-delay: -4s;
+      filter: blur(35px);
+    }
+
+    .v1-spotlight-beam-3 {
+      position: absolute;
+      width: 500px;
+      height: 800px;
+      background: conic-gradient(
+        from 180deg at 50% 0%,
+        transparent 0deg,
+        rgba(212, 175, 55, 0.12) 10deg,
+        rgba(255, 245, 200, 0.2) 18deg,
+        rgba(212, 175, 55, 0.12) 26deg,
+        transparent 36deg
+      );
+      top: -20%;
+      left: 55%;
+      transform-origin: top center;
+      animation: spotlight-sweep-3 8s ease-in-out infinite;
+      animation-delay: -2s;
+      filter: blur(25px);
+    }
+
+    @keyframes spotlight-sweep {
+      0%, 100% {
+        transform: rotate(-30deg);
+        opacity: 0.8;
+      }
+      50% {
+        transform: rotate(30deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes spotlight-sweep-2 {
+      0%, 100% {
+        transform: rotate(25deg);
+        opacity: 0.6;
+      }
+      50% {
+        transform: rotate(-25deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes spotlight-sweep-3 {
+      0%, 100% {
+        transform: rotate(-15deg);
+        opacity: 0.5;
+      }
+      50% {
+        transform: rotate(20deg);
+        opacity: 0.9;
+      }
+    }
+
+    .variant-1::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: 30%;
+      width: 1px;
+      height: 140%;
+      background: linear-gradient(180deg, transparent, rgba(212, 175, 55, 0.15), transparent);
+      transform: rotate(15deg);
+    }
+
+    .variant-1::after {
+      content: '';
+      position: absolute;
+      top: 10%;
+      right: 45%;
+      width: 1px;
+      height: 80%;
+      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+      transform: rotate(15deg);
+    }
+
+    .v1-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(48px, 8vw, 120px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .v1-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+      margin-bottom: 32px;
+      width: fit-content;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .v1-badge::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-500);
+      box-shadow: 0 0 12px var(--gold-500);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.8); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .v1-headline {
+      font-family: var(--serif);
+      font-size: clamp(3.2rem, 5.5vw, 5.8rem);
+      line-height: 1.04;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      margin: 0 0 28px;
+    }
+
+    .v1-headline em {
+      font-style: italic;
+      color: var(--gold-400);
+      position: relative;
+    }
+
+    .v1-headline em::after {
+      content: '';
+      position: absolute;
+      bottom: 0.1em;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold-500), transparent);
+      opacity: 0.4;
+    }
+
+    .v1-sub {
+      font-size: 1.15rem;
+      line-height: 1.75;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    .v1-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .btn {
+      font-family: var(--sans);
+      cursor: pointer;
+      border: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      transition: all 320ms var(--ease-elastic);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-gold {
+      padding: 18px 38px;
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+      color: #0a0a0a;
+      border-radius: 12px;
+      box-shadow: 
+        0 4px 20px rgba(212, 175, 55, 0.25),
+        0 12px 40px rgba(212, 175, 55, 0.15);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-3px);
+      box-shadow: 
+        0 8px 28px rgba(212, 175, 55, 0.35),
+        0 20px 60px rgba(212, 175, 55, 0.25);
+    }
+
+    .btn-line {
+      padding: 18px 32px;
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+    }
+
+    .btn-line:hover {
+      border-color: var(--gold-500);
+      color: var(--gold-300);
+      background: rgba(212, 175, 55, 0.05);
+    }
+
+    .v1-metrics {
+      display: flex;
+      gap: 36px;
+      padding-top: 32px;
+      border-top: 1px solid var(--stroke);
+    }
+
+    .v1-metric {
+      display: grid;
+      gap: 4px;
+    }
+
+    .v1-metric-value {
+      font-family: var(--serif);
+      font-size: 2.4rem;
+      font-weight: 500;
+      color: var(--gold-400);
+      line-height: 1;
+    }
+
+    .v1-metric-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .v1-right {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px;
+    }
+
+    .v1-visual {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 3/4;
+    }
+
+    .v1-frame {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 24px;
+      overflow: hidden;
+      background: 
+        linear-gradient(145deg, rgba(255,255,255,0.03), rgba(0,0,0,0.2));
+      backdrop-filter: blur(20px);
+      animation: frame-glow 8s ease-in-out infinite;
+    }
+
+    @keyframes frame-glow {
+      0%, 100% { 
+        box-shadow: 0 0 60px rgba(212, 175, 55, 0.08);
+        border-color: rgba(212, 175, 55, 0.18);
+      }
+      50% { 
+        box-shadow: 0 0 100px rgba(212, 175, 55, 0.15);
+        border-color: rgba(212, 175, 55, 0.3);
+      }
+    }
+
+    .v1-frame::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 0deg, transparent, rgba(212, 175, 55, 0.08), transparent 30%);
+      animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate {
+      to { transform: rotate(360deg); }
+    }
+
+    .v1-frame-inner {
+      position: absolute;
+      inset: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .v1-monogram {
+      font-family: var(--serif);
+      font-size: 4.5rem;
+      font-weight: 400;
+      color: var(--gold-400);
+      line-height: 1;
+      text-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+    }
+
+    .v1-frame-text {
+      font-size: 0.78rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .v1-float-card {
+      position: absolute;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .v1-float-card.top-right {
+      top: 10%;
+      right: -5%;
+      animation-delay: -2s;
+    }
+
+    .v1-float-card.bottom-left {
+      bottom: 15%;
+      left: -10%;
+      animation-delay: -4s;
+    }
+
+    .v1-float-card strong {
+      display: block;
+      font-size: 1.3rem;
+      color: var(--gold-300);
+      margin-bottom: 4px;
+    }
+
+    .v1-float-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       VARIANT 1B — Light Theme Override
+    ═══════════════════════════════════════════════════════ */
+    .variant-1-light {
+      background: 
+        radial-gradient(ellipse 1200px 800px at 15% 25%, rgba(212, 175, 55, 0.12), transparent 55%),
+        radial-gradient(ellipse 800px 600px at 85% 75%, rgba(243, 224, 154, 0.08), transparent 50%),
+        linear-gradient(135deg, #fafaf8 0%, #f5f5f3 100%);
+    }
+
+    .variant-1-light::before {
+      background: linear-gradient(180deg, transparent, rgba(212, 175, 55, 0.25), transparent);
+    }
+
+    .variant-1-light::after {
+      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.06), transparent);
+    }
+
+    .variant-1-light .v1-grid {
+      display: none;
+    }
+
+    .variant-1-light .v1-spotlight-beam {
+      background: conic-gradient(
+        from 180deg at 50% 0%,
+        transparent 0deg,
+        rgba(212, 175, 55, 0.2) 12deg,
+        rgba(255, 230, 150, 0.45) 25deg,
+        rgba(212, 175, 55, 0.2) 38deg,
+        transparent 50deg
+      );
+      filter: blur(40px);
+    }
+
+    .variant-1-light .v1-spotlight-beam-2 {
+      background: conic-gradient(
+        from 180deg at 50% 0%,
+        transparent 0deg,
+        rgba(0, 0, 0, 0.04) 8deg,
+        rgba(212, 175, 55, 0.3) 20deg,
+        rgba(0, 0, 0, 0.04) 32deg,
+        transparent 40deg
+      );
+      filter: blur(45px);
+    }
+
+    .variant-1-light .v1-spotlight-beam-3 {
+      background: conic-gradient(
+        from 180deg at 50% 0%,
+        transparent 0deg,
+        rgba(212, 175, 55, 0.15) 10deg,
+        rgba(255, 245, 200, 0.35) 18deg,
+        rgba(212, 175, 55, 0.15) 26deg,
+        transparent 36deg
+      );
+      filter: blur(35px);
+    }
+
+    .variant-1-light .v1-badge {
+      background: rgba(212, 175, 55, 0.12);
+      border-color: rgba(212, 175, 55, 0.35);
+      color: var(--gold-600);
+    }
+
+    .variant-1-light .v1-badge::before {
+      background: var(--gold-600);
+      box-shadow: 0 0 12px var(--gold-600);
+    }
+
+    .variant-1-light .v1-headline {
+      color: #1a1a1a;
+    }
+
+    .variant-1-light .v1-headline em {
+      color: var(--gold-600);
+    }
+
+    .variant-1-light .v1-headline em::after {
+      background: linear-gradient(90deg, var(--gold-600), transparent);
+    }
+
+    .variant-1-light .v1-sub {
+      color: rgba(0, 0, 0, 0.65);
+    }
+
+    .variant-1-light .btn-line {
+      color: #1a1a1a;
+      border-color: rgba(0, 0, 0, 0.2);
+    }
+
+    .variant-1-light .btn-line:hover {
+      border-color: var(--gold-600);
+      color: var(--gold-700);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .variant-1-light .v1-metrics {
+      border-top-color: rgba(0, 0, 0, 0.1);
+    }
+
+    .variant-1-light .v1-metric-value {
+      color: var(--gold-600);
+    }
+
+    .variant-1-light .v1-metric-label {
+      color: rgba(0, 0, 0, 0.55);
+    }
+
+    .variant-1-light .v1-frame {
+      border-color: rgba(212, 175, 55, 0.3);
+      background: linear-gradient(145deg, rgba(255,255,255,0.9), rgba(250,250,248,0.7));
+      box-shadow: 
+        0 30px 80px rgba(212, 175, 55, 0.15),
+        0 0 0 1px rgba(255,255,255,0.8) inset;
+    }
+
+    .variant-1-light .v1-frame::before {
+      background: conic-gradient(from 0deg, transparent, rgba(212, 175, 55, 0.15), transparent 30%);
+    }
+
+    .variant-1-light .v1-frame-inner {
+      border-color: rgba(212, 175, 55, 0.25);
+    }
+
+    .variant-1-light .v1-monogram {
+      color: var(--gold-600);
+      text-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+    }
+
+    .variant-1-light .v1-frame-text {
+      color: rgba(0, 0, 0, 0.45);
+    }
+
+    .variant-1-light .v1-float-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: rgba(212, 175, 55, 0.25);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .variant-1-light .v1-float-card strong {
+      color: var(--gold-600);
+    }
+
+    .variant-1-light .v1-float-card span {
+      color: rgba(0, 0, 0, 0.6);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       VARIANT 2 — Immersive Editorial
+       Полноэкранный иммерсивный блок с многослойной
+       типографикой, ambient фоном и интерактивными зонами
+    ═══════════════════════════════════════════════════════ */
+    .variant-2 {
+      min-height: 100vh;
+      position: relative;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      overflow: hidden;
+      background: #020202;
+    }
+
+    .v2-ambient {
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(circle 600px at 20% 30%, rgba(212, 175, 55, 0.12), transparent 50%),
+        radial-gradient(circle 800px at 80% 70%, rgba(233, 203, 103, 0.06), transparent 50%),
+        radial-gradient(circle 400px at 50% 50%, rgba(255, 255, 255, 0.02), transparent 40%);
+      animation: ambient 20s ease-in-out infinite;
+    }
+
+    @keyframes ambient {
+      0%, 100% { opacity: 0.8; }
+      50% { opacity: 1; }
+    }
+
+    .v2-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 80px 80px;
+      opacity: 0.5;
+    }
+
+    .v2-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 48px;
+      align-items: center;
+      padding: clamp(48px, 8vw, 120px);
+      padding-bottom: 64px;
+    }
+
+    .v2-main {
+      max-width: 800px;
+    }
+
+    .v2-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .v2-line {
+      width: 64px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold-500), transparent);
+    }
+
+    .v2-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold-400);
+    }
+
+    .v2-headline {
+      font-family: var(--serif);
+      font-size: clamp(3.4rem, 6vw, 6.5rem);
+      line-height: 1.02;
+      font-weight: 400;
+      letter-spacing: -0.04em;
+      margin: 0 0 32px;
+    }
+
+    .v2-headline .line {
+      display: block;
+      overflow: hidden;
+    }
+
+    .v2-headline .line span {
+      display: inline-block;
+      animation: slide-up 1s var(--ease-out-expo) forwards;
+      animation-delay: calc(var(--i) * 0.15s);
+      transform: translateY(100%);
+    }
+
+    @keyframes slide-up {
+      to { transform: translateY(0); }
+    }
+
+    .v2-headline .accent {
+      color: var(--gold-400);
+      font-style: italic;
+    }
+
+    .v2-description {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 580px;
+      margin-bottom: 44px;
+      font-weight: 300;
+    }
+
+    .v2-cta-group {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .v2-btn-main {
+      padding: 20px 44px;
+      background: var(--gold-500);
+      color: #0a0a0a;
+      border: none;
+      border-radius: 60px;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 360ms var(--ease-elastic);
+      box-shadow: 
+        0 4px 24px rgba(212, 175, 55, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .v2-btn-main::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.3), transparent);
+      opacity: 0;
+      transition: opacity 320ms ease;
+    }
+
+    .v2-btn-main:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 
+        0 12px 40px rgba(212, 175, 55, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .v2-btn-main:hover::before {
+      opacity: 1;
+    }
+
+    .v2-btn-ghost {
+      padding: 20px 36px;
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: 60px;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: all 280ms var(--ease-out-expo);
+    }
+
+    .v2-btn-ghost:hover {
+      border-color: var(--gold-500);
+      color: var(--gold-300);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .v2-sidebar {
+      display: grid;
+      gap: 20px;
+    }
+
+    .v2-stat-card {
+      padding: 24px 28px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--stroke);
+      backdrop-filter: blur(20px);
+      transition: all 320ms var(--ease-out-expo);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .v2-stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold-500), transparent);
+      opacity: 0;
+      transition: opacity 320ms ease;
+    }
+
+    .v2-stat-card:hover {
+      border-color: rgba(212, 175, 55, 0.25);
+      background: rgba(255, 255, 255, 0.04);
+      transform: translateY(-4px);
+    }
+
+    .v2-stat-card:hover::before {
+      opacity: 1;
+    }
+
+    .v2-stat-value {
+      font-family: var(--serif);
+      font-size: 2.8rem;
+      font-weight: 500;
+      color: var(--gold-400);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .v2-stat-label {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .v2-footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px clamp(48px, 8vw, 120px);
+      border-top: 1px solid var(--stroke);
+    }
+
+    .v2-trust {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .v2-trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .v2-trust-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.15);
+      display: grid;
+      place-items: center;
+      font-size: 0.65rem;
+      color: var(--gold-400);
+    }
+
+    .v2-scroll-hint {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .v2-scroll-line {
+      width: 48px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.3), transparent);
+      animation: scroll-hint 2s ease-in-out infinite;
+    }
+
+    @keyframes scroll-hint {
+      0%, 100% { opacity: 0.3; width: 48px; }
+      50% { opacity: 1; width: 64px; }
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       SECOND BLOCK DEMO — Для кого подойдёт курс (5 вариантов)
+       Стиль: чёрный фон + золото, сетка, мягкий свет, стекло
+    ═══════════════════════════════════════════════════════ */
+    .demo-block {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 1200px 800px at 15% 25%, rgba(212, 175, 55, 0.08), transparent 55%),
+        radial-gradient(ellipse 800px 600px at 85% 75%, rgba(243, 224, 154, 0.04), transparent 50%),
+        linear-gradient(135deg, #040404 0%, #0a0a0a 100%);
+      border-top: 1px solid var(--stroke);
+    }
+
+    .demo-block::before {
+      content: '';
+      position: absolute;
+      top: -18%;
+      right: 32%;
+      width: 1px;
+      height: 140%;
+      background: linear-gradient(180deg, transparent, rgba(212, 175, 55, 0.12), transparent);
+      transform: rotate(15deg);
+      pointer-events: none;
+    }
+
+    .demo-block::after {
+      content: '';
+      position: absolute;
+      top: 8%;
+      right: 46%;
+      width: 1px;
+      height: 80%;
+      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.04), transparent);
+      transform: rotate(15deg);
+      pointer-events: none;
+    }
+
+    .demo-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      color: var(--gold-300);
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      width: fit-content;
+      margin-bottom: 22px;
+    }
+
+    .demo-label::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-500);
+      box-shadow: 0 0 12px var(--gold-500);
+    }
+
+    .demo-container {
+      position: relative;
+      z-index: 2;
+      padding: clamp(56px, 7vw, 112px) clamp(24px, 6vw, 120px);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .demo-title {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 3.6vw, 3.4rem);
+      line-height: 1.08;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      margin: 0 0 16px;
+    }
+
+    .demo-title em {
+      font-style: italic;
+      color: var(--gold-400);
+      position: relative;
+    }
+
+    .demo-title em::after {
+      content: '';
+      position: absolute;
+      bottom: 0.08em;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold-500), transparent);
+      opacity: 0.45;
+    }
+
+    .demo-sub {
+      color: var(--muted);
+      font-size: 1.06rem;
+      line-height: 1.8;
+      max-width: 820px;
+      margin: 0 0 34px;
+      font-weight: 300;
+    }
+
+    .aud-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(212, 175, 55, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.07) 1px, transparent 1px);
+      background-size: 70px 70px;
+      mask-image: radial-gradient(ellipse 120% 120% at 50% 45%, black 28%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse 120% 120% at 50% 45%, black 28%, transparent 78%);
+      opacity: 1;
+      pointer-events: none;
+    }
+
+    .aud-spotlight {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .aud-beam {
+      position: absolute;
+      width: 720px;
+      height: 1100px;
+      background: conic-gradient(
+        from 180deg at 50% 0%,
+        transparent 0deg,
+        rgba(212, 175, 55, 0.12) 12deg,
+        rgba(243, 224, 154, 0.28) 25deg,
+        rgba(212, 175, 55, 0.12) 38deg,
+        transparent 50deg
+      );
+      top: -35%;
+      left: 12%;
+      transform-origin: top center;
+      animation: spotlight-sweep 12s ease-in-out infinite;
+      filter: blur(34px);
+      opacity: 0.9;
+    }
+
+    .aud-beam-2 {
+      position: absolute;
+      width: 560px;
+      height: 860px;
+      background: conic-gradient(
+        from 180deg at 50% 0%,
+        transparent 0deg,
+        rgba(255, 255, 255, 0.06) 8deg,
+        rgba(212, 175, 55, 0.18) 18deg,
+        rgba(255, 255, 255, 0.06) 28deg,
+        transparent 38deg
+      );
+      top: -28%;
+      right: 18%;
+      transform-origin: top center;
+      animation: spotlight-sweep-2 15s ease-in-out infinite;
+      animation-delay: -5s;
+      filter: blur(38px);
+      opacity: 0.8;
+    }
+
+    .aud-card {
+      position: relative;
+      padding: 22px 22px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--stroke);
+      backdrop-filter: blur(20px);
+      overflow: hidden;
+    }
+
+    .aud-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), transparent 45%);
+      opacity: 0;
+      transition: opacity 320ms ease;
+      pointer-events: none;
+    }
+
+    .aud-card:hover::before {
+      opacity: 1;
+    }
+
+    .aud-kicker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .aud-kicker-line {
+      width: 44px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold-500), transparent);
+      opacity: 0.9;
+    }
+
+    .aud-kicker-text {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-400);
+    }
+
+    .aud-card h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      font-size: 1.55rem;
+      line-height: 1.18;
+      margin: 0 0 10px;
+      color: var(--text);
+    }
+
+    .aud-card p {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.7;
+      font-size: 0.98rem;
+    }
+
+    .aud-list {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .aud-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      font-weight: 300;
+    }
+
+    .aud-list li::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      margin-top: 0.45em;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.35);
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.16);
+      flex: 0 0 auto;
+    }
+
+    .aud-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .aud-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.10);
+      color: rgba(255,255,255,0.76);
+      background: rgba(0,0,0,0.28);
+      font-size: 0.86rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* Variant 1 — Card Grid */
+    .aud-v1-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    /* Variant 2 — Split + Checklist */
+    .aud-v2-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .aud-panel {
+      padding: 22px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--stroke);
+      backdrop-filter: blur(20px);
+    }
+
+    .aud-check {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .aud-check li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    .aud-check li::before {
+      content: '✓';
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--gold-400);
+      font-size: 0.8rem;
+      flex: 0 0 auto;
+      margin-top: 1px;
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.12);
+    }
+
+    /* Variant 3 — Personas */
+    .aud-v3-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .aud-persona-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .aud-persona-title span {
+      font-size: 0.74rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-400);
+    }
+
+    .aud-persona-title i {
+      font-style: normal;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.86rem;
+    }
+
+    /* Variant 4 — Matrix */
+    .aud-matrix {
+      display: grid;
+      grid-template-columns: 0.9fr 1fr 1fr;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--stroke);
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(20px);
+    }
+
+    .aud-cell {
+      padding: 18px 18px;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.6;
+      min-height: 72px;
+    }
+
+    .aud-cell.head {
+      color: var(--text);
+      font-weight: 600;
+      background: rgba(0,0,0,0.25);
+    }
+
+    .aud-cell.rowhead {
+      color: rgba(255,255,255,0.82);
+      font-weight: 500;
+    }
+
+    .aud-cell strong {
+      color: var(--gold-300);
+      font-weight: 600;
+    }
+
+    .aud-matrix .aud-cell:nth-child(3n) { border-right: none; }
+    .aud-matrix .aud-cell:nth-last-child(-n+3) { border-bottom: none; }
+
+    /* Variant 5 — Steps */
+    .aud-steps {
+      display: grid;
+      gap: 14px;
+      max-width: 940px;
+    }
+
+    .aud-step {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 18px 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--stroke);
+      backdrop-filter: blur(20px);
+    }
+
+    .aud-step-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.95), rgba(233, 203, 103, 0.8));
+      color: #0a0a0a;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      box-shadow:
+        0 10px 30px rgba(212, 175, 55, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .aud-step h3 {
+      margin: 0 0 6px;
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .aud-step p {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 1100px) {
+      .aud-v1-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .aud-v2-layout { grid-template-columns: 1fr; gap: 18px; }
+      .aud-v3-cols { grid-template-columns: 1fr; }
+      .aud-matrix { grid-template-columns: 1fr; }
+      .aud-matrix .aud-cell { border-right: none; }
+      .aud-matrix .aud-cell:nth-child(3n) { border-right: none; }
+      .aud-matrix .aud-cell:nth-last-child(-n+3) { border-bottom: 1px solid rgba(255,255,255,0.06); }
+      .aud-matrix .aud-cell:last-child { border-bottom: none; }
+    }
+
+    @media (max-width: 680px) {
+      .aud-v1-grid { grid-template-columns: 1fr; }
+      .aud-step { grid-template-columns: 1fr; }
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .variant-1 { grid-template-columns: 1fr; }
+      .v1-right { display: none; }
+      .v2-content { grid-template-columns: 1fr; }
+      .v2-sidebar { 
+        display: grid; 
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .v1-metrics { flex-direction: column; gap: 20px; }
+      .v2-footer { flex-direction: column; gap: 24px; text-align: center; }
+      .v2-trust { flex-wrap: wrap; justify-content: center; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════
+       VARIANT 1 — Architectural Asymmetry
+  ═══════════════════════════════════════════════════════ -->
+  <section class="variant-1">
+    <!-- Subtle grid overlay -->
+    <div class="v1-grid"></div>
+    
+    <!-- Animated spotlight beams -->
+    <div class="v1-spotlight">
+      <div class="v1-spotlight-beam"></div>
+      <div class="v1-spotlight-beam-2"></div>
+      <div class="v1-spotlight-beam-3"></div>
+    </div>
+
+    <div class="v1-left">
+      <div class="v1-badge">
+        <span>Новый поток · Февраль 2025</span>
+      </div>
+      <h1 class="v1-headline">
+        Телесная терапия<br>
+        как <em>искусство</em><br>
+        присутствия
+      </h1>
+      <p class="v1-sub">
+        Премиальная программа для практиков, которые хотят выстроить 
+        глубокую, этичную и устойчивую практику. 90 дней интенсива 
+        с живыми разборами, супервизиями и личным сопровождением.
+      </p>
+      <div class="v1-actions">
+        <button class="btn btn-gold">Забронировать место</button>
+        <button class="btn btn-line">Смотреть программу</button>
+      </div>
+      <div class="v1-metrics">
+        <div class="v1-metric">
+          <div class="v1-metric-value">184</div>
+          <div class="v1-metric-label">часа практики</div>
+        </div>
+        <div class="v1-metric">
+          <div class="v1-metric-value">97%</div>
+          <div class="v1-metric-label">до результата</div>
+        </div>
+        <div class="v1-metric">
+          <div class="v1-metric-value">4.9</div>
+          <div class="v1-metric-label">рейтинг выпускников</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="v1-right">
+      <div class="v1-visual">
+        <div class="v1-frame">
+          <div class="v1-frame-inner">
+            <div class="v1-monogram">TT</div>
+            <div class="v1-frame-text">Телесный Терапевт</div>
+          </div>
+        </div>
+        <div class="v1-float-card top-right">
+          <strong>15+</strong>
+          <span>экспертов-кураторов</span>
+        </div>
+        <div class="v1-float-card bottom-left">
+          <strong>Live</strong>
+          <span>демонстрации сессий</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       VARIANT 1B — Architectural Asymmetry LIGHT
+  ═══════════════════════════════════════════════════════ -->
+  <section class="variant-1 variant-1-light">
+    <!-- Subtle grid overlay -->
+    <div class="v1-grid"></div>
+    
+    <!-- Animated spotlight beams -->
+    <div class="v1-spotlight">
+      <div class="v1-spotlight-beam"></div>
+      <div class="v1-spotlight-beam-2"></div>
+      <div class="v1-spotlight-beam-3"></div>
+    </div>
+
+    <div class="v1-left">
+      <div class="v1-badge">
+        <span>Новый поток · Февраль 2025</span>
+      </div>
+      <h1 class="v1-headline">
+        Телесная терапия<br>
+        как <em>искусство</em><br>
+        присутствия
+      </h1>
+      <p class="v1-sub">
+        Премиальная программа для практиков, которые хотят выстроить 
+        глубокую, этичную и устойчивую практику. 90 дней интенсива 
+        с живыми разборами, супервизиями и личным сопровождением.
+      </p>
+      <div class="v1-actions">
+        <button class="btn btn-gold">Забронировать место</button>
+        <button class="btn btn-line">Смотреть программу</button>
+      </div>
+      <div class="v1-metrics">
+        <div class="v1-metric">
+          <div class="v1-metric-value">184</div>
+          <div class="v1-metric-label">часа практики</div>
+        </div>
+        <div class="v1-metric">
+          <div class="v1-metric-value">97%</div>
+          <div class="v1-metric-label">до результата</div>
+        </div>
+        <div class="v1-metric">
+          <div class="v1-metric-value">4.9</div>
+          <div class="v1-metric-label">рейтинг выпускников</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="v1-right">
+      <div class="v1-visual">
+        <div class="v1-frame">
+          <div class="v1-frame-inner">
+            <div class="v1-monogram">TT</div>
+            <div class="v1-frame-text">Телесный Терапевт</div>
+          </div>
+        </div>
+        <div class="v1-float-card top-right">
+          <strong>15+</strong>
+          <span>экспертов-кураторов</span>
+        </div>
+        <div class="v1-float-card bottom-left">
+          <strong>Live</strong>
+          <span>демонстрации сессий</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       VARIANT 2 — Immersive Editorial
+  ═══════════════════════════════════════════════════════ -->
+  <section class="variant-2">
+    <div class="v2-ambient"></div>
+    <div class="v2-grid-overlay"></div>
+
+    <div class="v2-content">
+      <div class="v2-main">
+        <div class="v2-eyebrow">
+          <div class="v2-line"></div>
+          <span class="v2-tag">Практикум 12 недель</span>
+        </div>
+        <h1 class="v2-headline">
+          <span class="line"><span style="--i:0">Слушать тело.</span></span>
+          <span class="line"><span style="--i:1">Говорить <span class="accent">правду.</span></span></span>
+          <span class="line"><span style="--i:2">Исцелять доверием.</span></span>
+        </h1>
+        <p class="v2-description">
+          Программа для тех, кто готов к глубокой работе. Соединяем теорию 
+          нервной системы с практикой соматического диалога. Каждую неделю — 
+          живые разборы, каждый месяц — супервизии с экспертами.
+        </p>
+        <div class="v2-cta-group">
+          <button class="v2-btn-main">Вступить в поток</button>
+          <button class="v2-btn-ghost">Узнать расписание</button>
+        </div>
+      </div>
+
+      <div class="v2-sidebar">
+        <div class="v2-stat-card">
+          <div class="v2-stat-value">90</div>
+          <div class="v2-stat-label">дней интенсивной практики<br>с персональной поддержкой</div>
+        </div>
+        <div class="v2-stat-card">
+          <div class="v2-stat-value">24</div>
+          <div class="v2-stat-label">живых демонстрации сессий<br>от практикующих мастеров</div>
+        </div>
+        <div class="v2-stat-card">
+          <div class="v2-stat-value">∞</div>
+          <div class="v2-stat-label">доступ к библиотеке<br>кейсов и протоколов</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="v2-footer">
+      <div class="v2-trust">
+        <div class="v2-trust-item">
+          <span class="v2-trust-icon">✓</span>
+          <span>Сертификат по завершении</span>
+        </div>
+        <div class="v2-trust-item">
+          <span class="v2-trust-icon">✓</span>
+          <span>Закрытое сообщество выпускников</span>
+        </div>
+        <div class="v2-trust-item">
+          <span class="v2-trust-icon">✓</span>
+          <span>Гарантия возврата 14 дней</span>
+        </div>
+      </div>
+      <div class="v2-scroll-hint">
+        <div class="v2-scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SECOND BLOCK DEMO — Для кого подойдёт курс (5 вариантов)
+  ═══════════════════════════════════════════════════════ -->
+
+  <!-- Variant 1: Card Grid -->
+  <section class="demo-block" aria-label="Второй блок: для кого подойдёт курс (вариант 1)">
+    <div class="aud-grid"></div>
+    <div class="aud-spotlight">
+      <div class="aud-beam"></div>
+      <div class="aud-beam-2"></div>
+    </div>
+
+    <div class="demo-container">
+      <div class="demo-label"><span>Второй блок · Вариант 1</span></div>
+      <h2 class="demo-title">Для кого подойдёт курс</h2>
+      <p class="demo-sub">Пять способов подачи одного смысла. Здесь — вариант с “профилями” и конкретными ожиданиями, чтобы человек быстро узнал себя.</p>
+
+      <div class="aud-v1-grid">
+        <article class="aud-card">
+          <div class="aud-kicker"><span class="aud-kicker-line"></span><span class="aud-kicker-text">Практикам</span></div>
+          <h3>Телесным терапевтам</h3>
+          <p>Если вы ведёте сессии и хотите усилить структуру, этику и качество контакта.</p>
+          <ul class="aud-list">
+            <li>понятные протоколы и логика ведения</li>
+            <li>супервизии и разборы кейсов</li>
+            <li>больше уверенности в границах</li>
+          </ul>
+        </article>
+
+        <article class="aud-card">
+          <div class="aud-kicker"><span class="aud-kicker-line"></span><span class="aud-kicker-text">Помогающим</span></div>
+          <h3>Психологам и коучам</h3>
+          <p>Когда хочется аккуратно добавить тело в работу — без “магии” и без травматизации.</p>
+          <ul class="aud-list">
+            <li>инструменты саморегуляции</li>
+            <li>работа с реакциями нервной системы</li>
+            <li>бережные интервенции в диалоге</li>
+          </ul>
+        </article>
+
+        <article class="aud-card">
+          <div class="aud-kicker"><span class="aud-kicker-line"></span><span class="aud-kicker-text">Телесным</span></div>
+          <h3>Йога / движение</h3>
+          <p>Если вы ведёте практики и хотите глубже понимать, что происходит “изнутри”.</p>
+          <ul class="aud-list">
+            <li>соматическое наблюдение</li>
+            <li>язык ощущений и смысла</li>
+            <li>контакт вместо “техники”</li>
+          </ul>
+        </article>
+
+        <article class="aud-card">
+          <div class="aud-kicker"><span class="aud-kicker-line"></span><span class="aud-kicker-text">Начинающим</span></div>
+          <h3>Если вы в старте</h3>
+          <p>Уже есть база и хочется выстроить практику с ясной системой и безопасностью.</p>
+          <ul class="aud-list">
+            <li>фундамент: опора, границы, темп</li>
+            <li>первые сессии — под сопровождением</li>
+            <li>вопросы и обратная связь</li>
+          </ul>
+        </article>
+
+        <article class="aud-card">
+          <div class="aud-kicker"><span class="aud-kicker-line"></span><span class="aud-kicker-text">Для себя</span></div>
+          <h3>С опорой на жизнь</h3>
+          <p>Если вы хотите научиться слышать тело и поддерживать себя в стрессе и переменах.</p>
+          <ul class="aud-list">
+            <li>навыки стабилизации</li>
+            <li>больше ясности в чувствах</li>
+            <li>бережная телесная практика</li>
+          </ul>
+        </article>
+
+        <article class="aud-card">
+          <div class="aud-kicker"><span class="aud-kicker-line"></span><span class="aud-kicker-text">Лидерам</span></div>
+          <h3>Тем, кто держит других</h3>
+          <p>Если ваша работа — ответственность, люди и решения, и вы ищете устойчивость.</p>
+          <ul class="aud-list">
+            <li>энергия без выгорания</li>
+            <li>присутствие в сложных разговорах</li>
+            <li>перезагрузка через тело</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Variant 2: Split + Checklist -->
+  <section class="demo-block" aria-label="Второй блок: для кого подойдёт курс (вариант 2)">
+    <div class="aud-grid"></div>
+    <div class="aud-spotlight">
+      <div class="aud-beam" style="left: 22%; top: -38%;"></div>
+      <div class="aud-beam-2" style="right: 8%; top: -32%;"></div>
+    </div>
+
+    <div class="demo-container">
+      <div class="demo-label"><span>Второй блок · Вариант 2</span></div>
+      <h2 class="demo-title">Курс для тех, кто хочет работать <em>глубже</em> и безопаснее</h2>
+      <p class="demo-sub">Вариант с разделением: слева — смысл и позиционирование, справа — быстрый чек‑лист “это про меня?”.</p>
+
+      <div class="aud-v2-layout">
+        <div>
+          <div class="aud-chip-row">
+            <span class="aud-chip">Практика</span>
+            <span class="aud-chip">Этика</span>
+            <span class="aud-chip">Супервизии</span>
+            <span class="aud-chip">Нервная система</span>
+          </div>
+
+          <div style="height: 18px"></div>
+
+          <div class="aud-panel">
+            <div class="aud-kicker"><span class="aud-kicker-line"></span><span class="aud-kicker-text">Подойдёт, если</span></div>
+            <p style="margin:0; color: var(--muted); font-weight:300; line-height:1.8; font-size:1.02rem;">
+              Вы выбираете качественную глубину вместо “быстрых техник”, хотите ясную структуру сессии и живую практику
+              с обратной связью. Здесь много контакта, нюансов и профессионального языка.
+            </p>
+          </div>
+        </div>
+
+        <div class="aud-panel">
+          <div class="aud-kicker"><span class="aud-kicker-line"></span><span class="aud-kicker-text">Проверьте себя</span></div>
+          <ul class="aud-check">
+            <li>хочу меньше “угадывать” и больше понимать, что делаю</li>
+            <li>хочу вести сессию по опоре, а не по тревоге</li>
+            <li>мне важны границы и бережность к травме</li>
+            <li>готов(а) практиковать регулярно и получать обратную связь</li>
+            <li>хочу встроить телесный подход в свою профессию</li>
+            <li>мне интересна нервная система и саморегуляция</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Variant 3: Personas -->
+  <section class="demo-block" aria-label="Второй блок: для кого подойдёт курс (вариант 3)">
+    <div class="aud-grid"></div>
+    <div class="aud-spotlight">
+      <div class="aud-beam" style="left: 10%; top: -36%;"></div>
+      <div class="aud-beam-2" style="right: 20%; top: -30%;"></div>
+    </div>
+
+    <div class="demo-container">
+      <div class="demo-label"><span>Второй блок · Вариант 3</span></div>
+      <h2 class="demo-title">Узнайте себя в одной из двух траекторий</h2>
+      <p class="demo-sub">Вариант “персона”: два больших блока — для практикующих и для тех, кто только собирает основу.</p>
+
+      <div class="aud-v3-cols">
+        <article class="aud-card">
+          <div class="aud-persona-title">
+            <span>Практикующим</span>
+            <i>вы уже работаете</i>
+          </div>
+          <h3>Если у вас есть клиенты</h3>
+          <p>Выстроим систему: от входа в контакт до завершения сессии. Добавим ясность и профессиональный “каркас”.</p>
+          <ul class="aud-list">
+            <li>структура сессии и формулировки</li>
+            <li>разбор сложных реакций и запросов</li>
+            <li>супервизия: видеть слепые зоны</li>
+          </ul>
+        </article>
+
+        <article class="aud-card">
+          <div class="aud-persona-title">
+            <span>Начинающим</span>
+            <i>вы собираете опору</i>
+          </div>
+          <h3>Если вы в переходе</h3>
+          <p>Аккуратно соберём фундамент: безопасность, темп, границы, базовые навыки присутствия и наблюдения.</p>
+          <ul class="aud-list">
+            <li>как “держать пространство” без выгорания</li>
+            <li>как работать бережно и эффективно</li>
+            <li>как практиковать — чтобы рос навык</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Variant 4: Matrix -->
+  <section class="demo-block" aria-label="Второй блок: для кого подойдёт курс (вариант 4)">
+    <div class="aud-grid"></div>
+    <div class="aud-spotlight">
+      <div class="aud-beam" style="left: 18%; top: -40%;"></div>
+      <div class="aud-beam-2" style="right: 10%; top: -30%;"></div>
+    </div>
+
+    <div class="demo-container">
+      <div class="demo-label"><span>Второй блок · Вариант 4</span></div>
+      <h2 class="demo-title">Кому подойдёт — по опыту и задаче</h2>
+      <p class="demo-sub">Строгий “Swiss” способ: матрица. Хорошо, когда аудитория разная и нужно быстро дать ориентир.</p>
+
+      <div class="aud-matrix" role="table" aria-label="Матрица: опыт и задача">
+        <div class="aud-cell head" role="columnheader">Профиль</div>
+        <div class="aud-cell head" role="columnheader">Хотите системность</div>
+        <div class="aud-cell head" role="columnheader">Хотите глубину контакта</div>
+
+        <div class="aud-cell rowhead" role="rowheader">Практикуете</div>
+        <div class="aud-cell" role="cell"><strong>Протоколы</strong>, супервизии, разбор кейсов, границы</div>
+        <div class="aud-cell" role="cell"><strong>Присутствие</strong>, работа с реакциями, язык ощущений</div>
+
+        <div class="aud-cell rowhead" role="rowheader">Помогающая профессия</div>
+        <div class="aud-cell" role="cell"><strong>Интеграция</strong> телесного подхода в консультацию</div>
+        <div class="aud-cell" role="cell"><strong>Бережность</strong>: травма‑информированный стиль</div>
+
+        <div class="aud-cell rowhead" role="rowheader">Для себя</div>
+        <div class="aud-cell" role="cell"><strong>Опора</strong> и саморегуляция в стрессе</div>
+        <div class="aud-cell" role="cell"><strong>Чувствование</strong> тела и ясность переживаний</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Variant 5: Steps / Decision path -->
+  <section class="demo-block" aria-label="Второй блок: для кого подойдёт курс (вариант 5)">
+    <div class="aud-grid"></div>
+    <div class="aud-spotlight">
+      <div class="aud-beam" style="left: 14%; top: -42%;"></div>
+      <div class="aud-beam-2" style="right: 14%; top: -34%;"></div>
+    </div>
+
+    <div class="demo-container">
+      <div class="demo-label"><span>Второй блок · Вариант 5</span></div>
+      <h2 class="demo-title">Это ваш курс, если вы узнаёте себя в этих шагах</h2>
+      <p class="demo-sub">Нарративная подача: человек читает как “путь” и невольно отвечает себе “да/нет”.</p>
+
+      <div class="aud-steps">
+        <div class="aud-step">
+          <div class="aud-step-num">1</div>
+          <div>
+            <h3>Хотите опору в работе</h3>
+            <p>Чтобы вести сессию уверенно: понимать, что и зачем вы делаете, и как мягко сопровождать процесс.</p>
+          </div>
+        </div>
+
+        <div class="aud-step">
+          <div class="aud-step-num">2</div>
+          <div>
+            <h3>Выбираете безопасность</h3>
+            <p>Вам важны границы, темп и бережность к травматическому опыту — без давления и без “продавливания тела”.</p>
+          </div>
+        </div>
+
+        <div class="aud-step">
+          <div class="aud-step-num">3</div>
+          <div>
+            <h3>Готовы практиковать регулярно</h3>
+            <p>Вы готовы делать упражнения, получать обратную связь, уточнять тонкости и собирать навык в систему.</p>
+          </div>
+        </div>
+
+        <div class="aud-step">
+          <div class="aud-step-num">4</div>
+          <div>
+            <h3>Хотите глубину контакта</h3>
+            <p>Чтобы слышать тело — своё и клиента — и вести диалог так, чтобы появлялись доверие, смысл и изменения.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

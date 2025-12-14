@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Hero Variants V2 - Body Therapist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold-light: #F3E5AB;
+            --gold-main: #D4AF37;
+            --gold-dark: #AA8C2C;
+            --bg-black: #050505;
+            --bg-dark-gray: #0f0f0f;
+            --ink: rgba(255,255,255,0.92);
+            --muted: rgba(255,255,255,0.68);
+            --muted2: rgba(255,255,255,0.52);
+            --stroke: rgba(255,255,255,0.10);
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body { height: 100%; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-black);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        section {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 1px solid #222;
+            padding: clamp(56px, 7vw, 88px) 0;
+        }
+
+        a, button { font: inherit; }
+
+        button {
+            appearance: none;
+            -webkit-appearance: none;
+            background: none;
+        }
+
+        button:focus-visible {
+            outline: 2px solid rgba(212, 175, 55, 0.65);
+            outline-offset: 3px;
+        }
+
+        .wrap {
+            width: min(1120px, 92vw);
+            margin: 0 auto;
+        }
+
+        .kicker {
+            font-size: 0.78rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: rgba(212, 175, 55, 0.78);
+        }
+
+        .lead {
+            font-size: clamp(1.0rem, 1.2vw, 1.15rem);
+            line-height: 1.75;
+            color: var(--muted);
+            margin: 16px 0 0 0;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 28px;
+        }
+
+        .btn {
+            cursor: pointer;
+            border-radius: 999px;
+            padding: 14px 22px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+            will-change: transform;
+        }
+
+        .btn:hover { transform: translateY(-1px); }
+
+        .btn-primary {
+            background: linear-gradient(110deg, rgba(243, 229, 171, 0.95) 0%, rgba(212, 175, 55, 0.98) 40%, rgba(170, 140, 44, 0.98) 100%);
+            color: #070707;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 14px 40px rgba(0,0,0,0.55);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 18px 54px rgba(0,0,0,0.65);
+        }
+
+        .btn-ghost {
+            color: rgba(255,255,255,0.92);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-ghost:hover {
+            border-color: rgba(243, 229, 171, 0.55);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .fine {
+            margin-top: 16px;
+            font-size: 0.92rem;
+            color: var(--muted2);
+        }
+
+        .ticks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px 18px;
+            margin-top: 18px;
+            color: var(--muted2);
+            font-size: 0.95rem;
+        }
+
+        .tick {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tick i {
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            background: radial-gradient(circle at 30% 30%, rgba(243, 229, 171, 0.98), rgba(212, 175, 55, 0.85), rgba(170, 140, 44, 0.85));
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.10);
+        }
+
+        .variant-label {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            z-index: 100;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        /* --- Common Utilities --- */
+        .gold-text {
+            background: linear-gradient(to right, #F3E5AB, #D4AF37, #F3E5AB);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: shine 5s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        /* --- Variant 1: The "Vogue" Editorial (Magazine Style) --- */
+        #v1 {
+            background: #000;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        #v1::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(900px 500px at 15% 35%, rgba(212, 175, 55, 0.10), transparent 60%),
+                radial-gradient(700px 420px at 85% 60%, rgba(243, 229, 171, 0.06), transparent 55%);
+            pointer-events: none;
+        }
+        #v1 .container {
+            width: min(1120px, 92vw);
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: clamp(22px, 4vw, 56px);
+        }
+        #v1 .col {
+            position: relative;
+            z-index: 2;
+        }
+        #v1 h1 {
+            font-size: clamp(3.2rem, 6.6vw, 6.2rem);
+            line-height: 0.9;
+            font-weight: 300;
+            margin: 0;
+            letter-spacing: -0.02em;
+        }
+        #v1 .italic {
+            font-style: italic;
+            color: var(--gold-main);
+            font-weight: 400;
+        }
+        #v1 .meta {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 2rem;
+        }
+        #v1 .meta span { border-bottom: 1px solid var(--gold-dark); padding-bottom: 5px; }
+        #v1 .description {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            line-height: 1.8;
+            color: #ccc;
+            margin-top: 2rem;
+            max-width: 400px;
+            border-left: 1px solid var(--gold-main);
+            padding-left: 20px;
+        }
+        #v1 .circle-badge {
+            position: absolute;
+            right: 10%;
+            top: 20%;
+            width: 120px;
+            height: 120px;
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: rotate 20s linear infinite;
+            background: rgba(255,255,255,0.02);
+            backdrop-filter: blur(10px);
+        }
+        #v1 .circle-badge strong {
+            display: block;
+            color: rgba(212, 175, 55, 0.95);
+            font-weight: 600;
+            letter-spacing: 0.14em;
+        }
+        #v1 .portrait {
+            height: clamp(360px, 52vh, 560px);
+            border-radius: 22px;
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            background:
+                radial-gradient(520px 420px at 30% 30%, rgba(243, 229, 171, 0.18), transparent 55%),
+                linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+            position: relative;
+            overflow: hidden;
+        }
+        #v1 .portrait::before {
+            content: '';
+            position: absolute;
+            inset: -40px;
+            background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.14), transparent 60%);
+            transform: rotate(12deg);
+        }
+        #v1 .portrait::after {
+            content: 'Место для фото эксперта';
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.36);
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-size: 0.78rem;
+        }
+        #v1 .editorial-actions {
+            margin-top: 28px;
+        }
+        #v1 .quote {
+            margin-top: 18px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.62);
+        }
+        #v1 .quote span { color: rgba(212, 175, 55, 0.92); }
+        @keyframes rotate { 100% { transform: rotate(360deg); } }
+
+        /* --- Variant 2: Ethereal Glow (Soft & Spiritual) --- */
+        #v2 {
+            background: radial-gradient(circle at 50% 50%, #1a1500 0%, #000000 70%);
+            text-align: center;
+            flex-direction: column;
+            padding-left: 0;
+            padding-right: 0;
+        }
+        #v2::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: var(--gold-main);
+            filter: blur(150px);
+            opacity: 0.15;
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite alternate;
+        }
+        @keyframes pulse { from { opacity: 0.1; transform: scale(0.9); } to { opacity: 0.2; transform: scale(1.1); } }
+        
+        #v2 .stack {
+            width: min(920px, 92vw);
+            position: relative;
+            z-index: 2;
+            padding: clamp(18px, 2vw, 24px);
+        }
+
+        #v2 .halo-card {
+            position: relative;
+            border-radius: 26px;
+            border: 1px solid rgba(212, 175, 55, 0.18);
+            background: rgba(10, 10, 10, 0.45);
+            backdrop-filter: blur(16px);
+            padding: clamp(28px, 4vw, 54px);
+            overflow: hidden;
+        }
+
+        #v2 .halo-card::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: radial-gradient(520px 260px at 50% 0%, rgba(212, 175, 55, 0.16), transparent 60%);
+            pointer-events: none;
+        }
+
+        #v2 h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.8rem, 5vw, 5.1rem);
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+        #v2 .subtitle {
+            font-size: 0.95rem;
+            letter-spacing: 0.3em;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+        #v2 .btn-glow {
+            background: transparent;
+            border: 1px solid var(--gold-main);
+            color: var(--gold-light);
+            padding: 15px 50px;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+            border-radius: 999px;
+        }
+        #v2 .btn-glow:hover {
+            background: var(--gold-main);
+            color: #000;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+        }
+        #v2 .btn-glow:active { transform: translateY(1px); }
+
+        #v2 .soft-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 26px;
+        }
+
+        #v2 .btn-soft {
+            border-radius: 999px;
+            padding: 13px 18px;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.03);
+            color: rgba(255,255,255,0.82);
+            cursor: pointer;
+            transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+        }
+
+        #v2 .btn-soft:hover {
+            transform: translateY(-1px);
+            border-color: rgba(212, 175, 55, 0.30);
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* --- Variant 3: Modern Split (Clean & Structured) --- */
+        #v3 {
+            background: #080808;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 0;
+        }
+        #v3 .left-col {
+            padding: 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-right: 1px solid #222;
+        }
+        #v3 .right-col {
+            background: linear-gradient(45deg, #111, #1a1a1a);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        #v3 .right-col::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(560px 420px at 60% 40%, rgba(212, 175, 55, 0.14), transparent 60%),
+                radial-gradient(420px 340px at 35% 70%, rgba(243, 229, 171, 0.06), transparent 55%);
+            pointer-events: none;
+        }
+        /* Abstract gold lines */
+        #v3 .line {
+            position: absolute;
+            background: var(--gold-main);
+            opacity: 0.3;
+        }
+        #v3 .l1 { width: 1px; height: 100%; left: 30%; top: 0; }
+        #v3 .l2 { width: 100%; height: 1px; top: 40%; left: 0; }
+        
+        #v3 h1 {
+            font-size: clamp(2.4rem, 3.2vw, 3.6rem);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        #v3 .highlight {
+            color: var(--gold-main);
+            position: relative;
+            display: inline-block;
+        }
+        #v3 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: rgba(212, 175, 55, 0.2);
+            z-index: -1;
+        }
+        #v3 ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 2rem;
+        }
+        #v3 li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            color: #aaa;
+        }
+        #v3 li::before {
+            content: '•';
+            color: var(--gold-main);
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        #v3 .stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 10px 0 0 0;
+        }
+
+        #v3 .chip {
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.03);
+            padding: 10px 12px;
+            border-radius: 999px;
+            color: rgba(255,255,255,0.76);
+            font-size: 0.92rem;
+            letter-spacing: 0.02em;
+        }
+
+        #v3 .shape {
+            width: min(260px, 40vw);
+            height: min(260px, 40vw);
+            border-radius: 26px;
+            border: 1px solid rgba(212, 175, 55, 0.26);
+            transform: rotate(45deg);
+            background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+            box-shadow: 0 26px 70px rgba(0,0,0,0.65);
+            position: relative;
+            z-index: 2;
+        }
+
+        #v3 .shape::before {
+            content: '';
+            position: absolute;
+            inset: 18px;
+            border-radius: 18px;
+            border: 1px solid rgba(243, 229, 171, 0.18);
+            background: radial-gradient(circle at 40% 35%, rgba(212, 175, 55, 0.18), transparent 60%);
+        }
+
+        /* --- Variant 4: Dark Luxury (Texture & Depth) --- */
+        #v4 {
+            background-color: #0a0a0a;
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)),
+                url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjMTExIiAvPgo8cmVjdCB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMjIyIiAvPgo8L3N2Zz4=');
+            /* Tiny pattern for texture */
+        }
+        #v4::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(900px 520px at 75% 35%, rgba(212, 175, 55, 0.12), transparent 60%);
+            pointer-events: none;
+        }
+        #v4 .card {
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid #333;
+            padding: 4rem;
+            max-width: 800px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border-radius: 22px;
+        }
+        #v4 .card::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, var(--gold-dark), transparent, var(--gold-main));
+            z-index: -1;
+            border-radius: 2px;
+        }
+        #v4 h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.6rem, 3.8vw, 4rem);
+            margin: 0 0 1rem 0;
+        }
+        #v4 p {
+            font-size: 1.2rem;
+            color: #bbb;
+            line-height: 1.6;
+        }
+        #v4 .signature {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 2rem;
+            color: var(--gold-main);
+            margin-top: 2rem;
+            text-align: right;
+        }
+
+        #v4 .divider {
+            height: 1px;
+            background: rgba(255,255,255,0.10);
+            margin: 22px 0;
+        }
+
+        #v4 .lux-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 18px;
+            margin: 18px 0 0 0;
+            padding: 0;
+            list-style: none;
+            color: rgba(255,255,255,0.76);
+        }
+
+        #v4 .lux-list li {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        #v4 .lux-list li b {
+            color: rgba(212, 175, 55, 0.90);
+            font-weight: 600;
+        }
+
+        /* --- Variant 5: Typography Mask (Bold & Artistic) --- */
+        #v5 {
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        #v5::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(800px 520px at 50% 35%, rgba(212, 175, 55, 0.12), transparent 60%),
+                radial-gradient(560px 420px at 20% 70%, rgba(243, 229, 171, 0.06), transparent 55%);
+            pointer-events: none;
+        }
+        #v5 .big-text {
+            font-size: 15vw;
+            font-weight: 900;
+            line-height: 0.8;
+            text-transform: uppercase;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255,255,255,0.14);
+            opacity: 0.85;
+            letter-spacing: -0.02em;
+        }
+        #v5 .big-text span {
+            background: linear-gradient(45deg, rgba(243, 229, 171, 0.95), rgba(212, 175, 55, 0.95), rgba(170, 140, 44, 0.95));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            -webkit-text-stroke: 0;
+        }
+        #v5 .content-overlay {
+            position: absolute;
+            text-align: center;
+            z-index: 10;
+            width: min(840px, 92vw);
+        }
+        #v5 .overlay-card {
+            border-radius: 26px;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(15, 15, 15, 0.55);
+            backdrop-filter: blur(16px);
+            padding: clamp(22px, 3.6vw, 42px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.70);
+        }
+        #v5 h2 {
+            font-size: clamp(2.0rem, 2.8vw, 2.7rem);
+            color: #fff;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+        }
+        #v5 .cta-btn {
+            margin-top: 20px;
+            padding: 15px 40px;
+            background: #fff;
+            color: #000;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 999px;
+        }
+        #v5 .cta-btn:hover {
+            background: var(--gold-main);
+            color: #fff;
+        }
+
+        #v5 .mini {
+            margin-top: 14px;
+            color: rgba(255,255,255,0.62);
+            line-height: 1.6;
+        }
+
+        #v5 .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        #v5 .pill {
+            border-radius: 18px;
+            border: 1px solid rgba(212, 175, 55, 0.20);
+            background: rgba(255,255,255,0.03);
+            padding: 12px 14px;
+            color: rgba(255,255,255,0.80);
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        #v5 .pill b { color: rgba(212, 175, 55, 0.95); }
+
+        @media (max-width: 768px) {
+            #v1 .container { grid-template-columns: 1fr; }
+            #v1 .circle-badge { display: none; }
+            #v1 .portrait { height: 340px; }
+            #v3 { grid-template-columns: 1fr; }
+            #v3 .right-col { height: 340px; }
+            #v4 .card { padding: 2rem; width: 85%; }
+            #v4 .lux-list { grid-template-columns: 1fr; }
+            #v5 .big-text { font-size: 20vw; }
+            #v5 .grid { grid-template-columns: 1fr; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .gold-text { animation: none; }
+            #v1 .circle-badge { animation: none; }
+            #v2::before { animation: none; }
+            .btn { transition: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Variant 1: Editorial -->
+    <section id="v1">
+        <div class="variant-label">01. Editorial</div>
+        <div class="circle-badge">
+            <div>
+                <strong>Старт</strong>
+                ближайший поток
+            </div>
+        </div>
+        <div class="container">
+            <div class="col">
+                <div class="meta">
+                    <span>Премиум-курс</span>
+                    <span>Онлайн + практика</span>
+                </div>
+                <h1>Телесная <br> <span class="italic">Терапия</span></h1>
+                <div class="description">
+                    Профессиональное обучение телесной терапии: диагностика зажимов, мягкие протоколы
+                    работы с психосоматикой и безопасная практика с клиентами.
+                </div>
+                <div class="editorial-actions actions">
+                    <button class="btn btn-primary">Записаться</button>
+                    <button class="btn btn-ghost">Смотреть программу</button>
+                </div>
+                <div class="quote">
+                    <span>Безопасно</span> · много практики · поддержка куратора
+                </div>
+            </div>
+            <div class="col">
+                <div class="portrait" aria-hidden="true"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Variant 2: Ethereal -->
+    <section id="v2">
+        <div class="variant-label">02. Ethereal</div>
+        <div class="stack">
+            <div class="halo-card">
+                <div class="subtitle">Авторский метод</div>
+                <h1><span class="gold-text">Исцеление</span><br>через тело</h1>
+                <p class="lead" style="margin-top: 14px; max-width: 640px; margin-left: auto; margin-right: auto;">
+                    Мягкое и глубокое обучение телесной терапии: ощущение, присутствие, контакт.
+                    Подходит для новичков и практикующих специалистов.
+                </p>
+                <div class="ticks" style="justify-content: center;">
+                    <div class="tick"><i></i>6 недель</div>
+                    <div class="tick"><i></i>живые разборы</div>
+                    <div class="tick"><i></i>практика в парах</div>
+                </div>
+                <div class="soft-actions">
+                    <button class="btn-glow">Записаться на курс</button>
+                    <button class="btn-soft">Получить консультацию</button>
+                </div>
+                <div class="fine">Места ограничены · запись откроется по списку ожидания</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Variant 3: Modern Split -->
+    <section id="v3">
+        <div class="variant-label">03. Modern Tech</div>
+        <div class="left-col">
+            <div class="kicker">Образовательная платформа</div>
+            <h1 style="margin-top: 14px;">Станьте экспертом <br> <span class="highlight">телесных практик</span></h1>
+            <p class="lead" style="max-width: 520px;">
+                Структурированная программа: теория → демонстрация → отработка → обратная связь.
+            </p>
+            <ul>
+                <li>5 модулей обучения</li>
+                <li>Практика с первого дня</li>
+                <li>Международный сертификат</li>
+            </ul>
+            <div class="stats">
+                <div class="chip">Формат: онлайн</div>
+                <div class="chip">Поддержка: куратор</div>
+                <div class="chip">Доступ: 12 месяцев</div>
+            </div>
+            <div class="actions" style="margin-top: 26px;">
+                <button class="btn btn-primary">Смотреть программу</button>
+                <button class="btn btn-ghost">Задать вопрос</button>
+            </div>
+        </div>
+        <div class="right-col">
+            <div class="line l1"></div>
+            <div class="line l2"></div>
+            <div class="shape" aria-hidden="true"></div>
+        </div>
+    </section>
+
+    <!-- Variant 4: Dark Luxury -->
+    <section id="v4">
+        <div class="variant-label">04. Dark Luxury</div>
+        <div class="card">
+            <div class="kicker" style="letter-spacing: 0.34em;">Эксклюзивный курс</div>
+            <h1>Искусство <br>Прикосновения</h1>
+            <p>
+                Мы создали пространство, где древние знания встречаются с современной наукой. 
+                Этот курс — ваш ключ к пониманию психосоматики на профессиональном уровне.
+            </p>
+            <div class="divider"></div>
+            <ul class="lux-list">
+                <li><b>Практика</b> мягкие протоколы</li>
+                <li><b>Этика</b> границы и безопасность</li>
+                <li><b>Диагностика</b> карта зажимов</li>
+                <li><b>Разборы</b> реальные кейсы</li>
+            </ul>
+            <div class="actions" style="margin-top: 26px;">
+                <button class="btn btn-primary">Подробнее о курсе</button>
+                <button class="btn btn-ghost">Скачать программу</button>
+            </div>
+            <div class="signature">Татьяна</div>
+        </div>
+    </section>
+
+    <!-- Variant 5: Bold Typography -->
+    <section id="v5">
+        <div class="variant-label">05. Bold Impact</div>
+        <div class="big-text">BODY</div>
+        <div class="big-text"><span>MIND</span></div>
+        <div class="big-text">ENERGY</div>
+        <div class="content-overlay">
+            <div class="overlay-card">
+                <h2>Телесный терапевт</h2>
+                <div class="mini">Интенсивный курс, который собирает тело, внимание и профессию в единую систему.</div>
+                <div class="grid">
+                    <div class="pill"><b>Фокус</b><br>психосоматика</div>
+                    <div class="pill"><b>Результат</b><br>уверенная практика</div>
+                    <div class="pill"><b>Формат</b><br>уроки + разборы</div>
+                    <div class="pill"><b>Поддержка</b><br>куратор</div>
+                </div>
+                <div class="actions" style="justify-content: center;">
+                    <button class="btn btn-primary">Хочу на курс</button>
+                    <button class="btn btn-ghost">Посмотреть план</button>
+                </div>
+                <div class="fine">Старт ближайшего потока · запись по заявке</div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

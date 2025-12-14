@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hero · Black/Gold · Bold Set</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050505;
+      --panel: rgba(255,255,255,0.04);
+      --stroke: rgba(255,255,255,0.08);
+      --gold-1: #f8e7b0;
+      --gold-2: #e7c96b;
+      --gold-3: #d4af37;
+      --muted: rgba(255,255,255,0.7);
+      --text: #f8f8f8;
+      --radius: 18px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      line-height: 1.6;
+    }
+    main { max-width: 1280px; margin: 0 auto; padding: 48px 22px 120px; display: grid; gap: 96px; }
+    section { position: relative; border: 1px solid var(--stroke); border-radius: 28px; overflow: hidden; padding: clamp(32px, 4vw, 72px); background: #040404; isolation: isolate; }
+    h1, h2, h3 { margin: 0; }
+    .eyebrow { letter-spacing: 0.26em; text-transform: uppercase; font-size: 0.74rem; color: var(--gold-2); display: inline-flex; gap: 12px; align-items: center; }
+    .eyebrow::before { content: ''; width: 38px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-3)); }
+    .title { font-family: 'Playfair Display', serif; font-size: clamp(2.7rem, 4vw, 4rem); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 16px; }
+    .lead { color: var(--muted); font-size: 1.05rem; max-width: 660px; }
+    .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
+    .btn { position: relative; border: none; cursor: pointer; padding: 15px 26px; border-radius: 12px; font-weight: 600; letter-spacing: 0.02em; transition: all 260ms var(--ease); overflow: hidden; }
+    .btn-primary { background: linear-gradient(135deg, var(--gold-3), var(--gold-2)); color: #101010; box-shadow: 0 16px 44px rgba(212,175,55,0.38); }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 22px 60px rgba(212,175,55,0.48); }
+    .btn-ghost { background: rgba(255,255,255,0.02); color: var(--text); border: 1px solid var(--stroke); }
+    .btn-ghost:hover { border-color: var(--gold-3); color: var(--gold-1); }
+    .label { position: absolute; top: 18px; right: 18px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--stroke); color: var(--muted); font-size: 0.84rem; letter-spacing: 0.12em; text-transform: uppercase; background: rgba(255,255,255,0.03); backdrop-filter: blur(10px); }
+    .chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; background: rgba(212,175,55,0.14); color: var(--gold-1); font-weight: 700; font-size: 0.9rem; }
+    .muted { color: var(--muted); }
+    .stat { display: grid; gap: 6px; }
+    .stat strong { font-size: 1.6rem; color: var(--gold-2); }
+
+    /* Variant 1 — Kinetic Angles */
+    .variant-1 { background: linear-gradient(120deg, rgba(212,175,55,0.12), transparent 55%), #020202; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; }
+    .variant-1 .shape { position: relative; height: 360px; border-radius: 24px; background: linear-gradient(145deg, rgba(212,175,55,0.25), rgba(0,0,0,0.6)); overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.45); }
+    .variant-1 .shape::before { content: ''; position: absolute; inset: -20% -10% auto auto; height: 70%; width: 140%; background: linear-gradient(90deg, rgba(247,233,176,0.16), transparent); transform: rotate(-12deg); }
+    .variant-1 .ribbon { position: absolute; inset: 22%; border-radius: 18px; border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(12px); background: rgba(0,0,0,0.2); }
+    .variant-1 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 18px; }
+    .variant-1 .pill { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--stroke); background: rgba(255,255,255,0.02); display: grid; gap: 6px; }
+
+    /* Variant 2 — Brutalist Blocks */
+    .variant-2 { background: #010101; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 26px; align-items: center; }
+    .variant-2 .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+    .variant-2 .block { padding: 14px; border-radius: 12px; border: 1px solid var(--stroke); background: rgba(255,255,255,0.02); min-height: 92px; display: grid; align-content: space-between; }
+    .variant-2 .block:nth-child(odd) { background: rgba(212,175,55,0.06); border-color: rgba(212,175,55,0.35); }
+    .variant-2 .block strong { font-size: 1.05rem; }
+    .variant-2 .legend { display: flex; gap: 10px; align-items: center; margin-top: 14px; }
+    .variant-2 .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--gold-3); box-shadow: 0 0 18px rgba(212,175,55,0.5); }
+
+    /* Variant 3 — Linear Narrative */
+    .variant-3 { background: linear-gradient(150deg, rgba(212,175,55,0.1), transparent 60%), #030303; display: grid; grid-template-columns: 1fr; gap: 22px; }
+    .variant-3 .rail { position: relative; padding: 18px; border-radius: 16px; border: 1px solid var(--stroke); background: rgba(255,255,255,0.02); }
+    .variant-3 .rail::before { content: ''; position: absolute; left: 14px; top: 14px; bottom: 14px; width: 2px; background: linear-gradient(180deg, var(--gold-3), transparent); }
+    .variant-3 .step { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 12px 12px 12px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .variant-3 .step:last-child { border-bottom: none; }
+    .variant-3 .num { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: rgba(212,175,55,0.16); color: var(--gold-1); font-weight: 700; }
+    .variant-3 .tag { padding: 6px 10px; border-radius: 999px; border: 1px solid var(--stroke); font-size: 0.8rem; color: var(--muted); }
+
+    /* Variant 4 — Portrait / Depth */
+    .variant-4 { background: radial-gradient(140% 120% at 80% 20%, rgba(212,175,55,0.12), transparent 55%), #030303; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 30px; align-items: center; }
+    .variant-4 .portrait { position: relative; height: 420px; border-radius: 24px; overflow: hidden; background: linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.7)); border: 1px solid rgba(255,255,255,0.06); }
+    .variant-4 .portrait::before { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(212,175,55,0.12), transparent); }
+    .variant-4 .portrait::after { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(212,175,55,0.25); border-radius: 18px; }
+    .variant-4 .quote { font-family: 'Playfair Display', serif; font-size: 1.4rem; line-height: 1.5; margin: 12px 0; }
+    .variant-4 .note { font-size: 0.95rem; color: var(--muted); }
+
+    /* Variant 5 — Data Command Board */
+    .variant-5 { background: linear-gradient(120deg, rgba(212,175,55,0.12), transparent 60%), #020202; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .variant-5 .board { border-radius: 20px; border: 1px solid var(--stroke); padding: 18px; background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(0,0,0,0.35)); box-shadow: 0 18px 46px rgba(0,0,0,0.35); display: grid; gap: 12px; }
+    .variant-5 .row { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.35); }
+    .variant-5 .metric { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--stroke); background: rgba(255,255,255,0.02); }
+    .variant-5 .metric strong { font-size: 1.2rem; color: var(--gold-1); }
+
+    @media (max-width: 1080px) {
+      .variant-1, .variant-2, .variant-4, .variant-5 { grid-template-columns: 1fr; }
+      main { gap: 72px; padding: 32px 16px 96px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="variant-1">
+      <div class="label">V1 · Kinetic Angles</div>
+      <div>
+        <div class="eyebrow">Телесный терапевт · Сила формы</div>
+        <h1 class="title">Резкая геометрия, уверенный тон</h1>
+        <p class="lead">Сильная композиция, четкий оффер: премиальная программа по телесной терапии с акцентом на результат и контроль качества.</p>
+        <div class="actions">
+          <button class="btn btn-primary">Записаться</button>
+          <button class="btn btn-ghost">Программа</button>
+        </div>
+        <div class="stats">
+          <div class="pill"><strong>90 дней</strong><span class="muted">практикум + супервизии</span></div>
+          <div class="pill"><strong>97%</strong><span class="muted">доводят до уверенной сессии</span></div>
+        </div>
+      </div>
+      <div class="shape">
+        <div class="ribbon"></div>
+      </div>
+    </section>
+
+    <section class="variant-2">
+      <div class="label">V2 · Brutalist Blocks</div>
+      <div>
+        <div class="eyebrow">Метод · Структура</div>
+        <h1 class="title">Жесткая сетка блоков и фактов</h1>
+        <p class="lead">Брутальная подача: никакого шума, только структура, цифры и ясные шаги.</p>
+        <div class="actions">
+          <button class="btn btn-primary">Забронировать</button>
+          <button class="btn btn-ghost">Смотреть модули</button>
+        </div>
+        <div class="legend"><span class="dot"></span><span class="muted">Каждый блок — отдельный результат</span></div>
+      </div>
+      <div class="grid">
+        <div class="block"><strong>01</strong><span class="muted">Безопасность, границы</span></div>
+        <div class="block"><strong>02</strong><span class="muted">Нервная система</span></div>
+        <div class="block"><strong>03</strong><span class="muted">Соматический диалог</span></div>
+        <div class="block"><strong>04</strong><span class="muted">Release-техники</span></div>
+        <div class="block"><strong>05</strong><span class="muted">Супервизии</span></div>
+        <div class="block"><strong>06</strong><span class="muted">Этика и интеграция</span></div>
+      </div>
+    </section>
+
+    <section class="variant-3">
+      <div class="label">V3 · Linear Narrative</div>
+      <div class="eyebrow">Путь клиента</div>
+      <h1 class="title">История, рассказанная в линию</h1>
+      <p class="lead">Формат дорожки: видны все этапы, статусы и ключевые маркеры прогресса.</p>
+      <div class="actions">
+        <button class="btn btn-primary">Стартовать</button>
+        <button class="btn btn-ghost">План-график</button>
+      </div>
+      <div class="rail">
+        <div class="step">
+          <span class="num">1</span>
+          <div><strong>Сбор и безопасность</strong><div class="muted">Контракт, согласие, базовая регуляция</div></div>
+          <span class="tag">Live</span>
+        </div>
+        <div class="step">
+          <span class="num">2</span>
+          <div><strong>Чтение тела</strong><div class="muted">Паттерны, дыхание, микродвижения</div></div>
+          <span class="tag">Lab</span>
+        </div>
+        <div class="step">
+          <span class="num">3</span>
+          <div><strong>Глубокая работа</strong><div class="muted">Release, соматический диалог</div></div>
+          <span class="tag">Clinic</span>
+        </div>
+        <div class="step">
+          <span class="num">4</span>
+          <div><strong>Интеграция</strong><div class="muted">Домашняя практика, устойчивость</div></div>
+          <span class="tag">Mentor</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="variant-4">
+      <div class="label">V4 · Portrait / Depth</div>
+      <div>
+        <div class="eyebrow">Тишина и авторитет</div>
+        <h1 class="title">Глубина через персональное присутствие</h1>
+        <p class="lead">Контрастно, почти монохромно: создаем ощущение приватной практики и ручного сопровождения.</p>
+        <div class="actions">
+          <button class="btn btn-primary">Записаться на поток</button>
+          <button class="btn btn-ghost">Узнать формат</button>
+        </div>
+        <div class="quote">“Тело говорит первым. Мы учим слышать его без суеты и давления.”</div>
+        <div class="note">Живые демонстрации, закрытое сообщество, поддержка кураторов.</div>
+      </div>
+      <div class="portrait"></div>
+    </section>
+
+    <section class="variant-5">
+      <div class="label">V5 · Data Command Board</div>
+      <div>
+        <div class="eyebrow">Технологичный подход</div>
+        <h1 class="title">Панель управления обучением</h1>
+        <p class="lead">Стек метрик, спринтов и форматов. Для аудитории, которая принимает решения на основе данных.</p>
+        <div class="actions">
+          <button class="btn btn-primary">Получить доступ</button>
+          <button class="btn btn-ghost">Смотреть демо</button>
+        </div>
+      </div>
+      <div class="board">
+        <div class="row"><strong>AI Coach</strong><span class="muted">Разбор сессий онлайн</span><span class="chip">Live</span></div>
+        <div class="row"><strong>VR Lab</strong><span class="muted">Тренировка навыков</span><span class="chip">Practice</span></div>
+        <div class="row"><strong>Clinic</strong><span class="muted">Реальные кейсы</span><span class="chip">Mentor</span></div>
+        <div class="row"><strong>Data</strong><span class="muted">Прогресс и ретеншн</span><span class="chip">Metrics</span></div>
+        <div class="metrics" style="display:flex; gap:12px; flex-wrap:wrap;">
+          <div class="metric"><strong>98%</strong><div class="muted">завершают курс</div></div>
+          <div class="metric"><strong>4.9</strong><div class="muted">рейтинг выпускников</div></div>
+          <div class="metric"><strong>12 спринтов</strong><div class="muted">по 4 недели</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

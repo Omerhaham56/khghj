@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Hero Variants V3 - Body Therapist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold-50: #FEF9ED;
+            --gold-100: #FDF4D9;
+            --gold-200: #FAE8B3;
+            --gold-300: #F6D98C;
+            --gold-400: #F3CA66;
+            --gold-500: #D4AF37;
+            --gold-600: #B8982E;
+            --gold-700: #9C8025;
+            --gold-800: #80691C;
+            --gold-900: #645113;
+            
+            --neutral-50: #FAFAFA;
+            --neutral-900: #0A0A0A;
+            --neutral-800: #1A1A1A;
+            --neutral-700: #2A2A2A;
+            
+            --sans: 'Inter', system-ui, sans-serif;
+            --serif: 'Playfair Display', 'Cormorant Garamond', serif;
+
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-in-out-circ: cubic-bezier(0.85, 0, 0.15, 1);
+            --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--neutral-900);
+            color: white;
+            font-family: var(--sans);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        section {
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           PRO NAVIGATION & PROGRESS SYSTEM
+        ═══════════════════════════════════════════════════════ */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(255,255,255,0.03);
+            z-index: 10000;
+        }
+
+        .scroll-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold-600), var(--gold-400), var(--gold-300));
+            background-size: 200% 100%;
+            width: 0%;
+            transition: width 80ms linear;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.7), 0 0 40px rgba(212, 175, 55, 0.3);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .nav-system {
+            position: fixed;
+            right: 36px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 9000;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .nav-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.12);
+            border: 1.5px solid rgba(255,255,255,0.18);
+            cursor: pointer;
+            transition: all 420ms var(--ease-out-expo);
+            position: relative;
+        }
+
+        .nav-dot::before {
+            content: attr(data-label);
+            position: absolute;
+            right: 28px;
+            top: 50%;
+            transform: translateY(-50%);
+            white-space: nowrap;
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.75);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 320ms var(--ease-out-expo);
+            background: rgba(0,0,0,0.92);
+            backdrop-filter: blur(16px);
+            padding: 7px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            font-weight: 600;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.5);
+        }
+
+        .nav-dot:hover::before {
+            opacity: 1;
+            right: 32px;
+        }
+
+        .nav-dot.active {
+            background: var(--gold-500);
+            border-color: var(--gold-400);
+            box-shadow: 0 0 24px rgba(212, 175, 55, 0.6), 0 0 12px rgba(212, 175, 55, 0.4);
+            width: 13px;
+            height: 13px;
+        }
+
+        .nav-dot:hover {
+            background: rgba(212, 175, 55, 0.7);
+            border-color: var(--gold-400);
+            transform: scale(1.3);
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           PRO NAVIGATION SYSTEM
+        ═══════════════════════════════════════════════════════ */
+        .nav-system {
+            position: fixed;
+            right: 32px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .nav-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.12);
+            cursor: pointer;
+            transition: all 380ms var(--ease-out-expo);
+            position: relative;
+        }
+
+        .nav-dot::before {
+            content: attr(data-label);
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            white-space: nowrap;
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.65);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 280ms var(--ease-out-expo);
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(10px);
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(212, 175, 55, 0.18);
+        }
+
+        .nav-dot:hover::before {
+            opacity: 1;
+            right: 28px;
+        }
+
+        .nav-dot.active {
+            background: var(--gold-500);
+            border-color: var(--gold-400);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            width: 12px;
+            height: 12px;
+        }
+
+        .nav-dot:hover {
+            background: rgba(212, 175, 55, 0.6);
+            border-color: var(--gold-500);
+            transform: scale(1.2);
+        }
+
+        /* Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(255,255,255,0.05);
+            z-index: 3000;
+        }
+
+        .scroll-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold-600), var(--gold-400), var(--gold-300));
+            background-size: 200% 100%;
+            width: 0%;
+            transition: width 100ms linear;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        .variant-label {
+            position: fixed;
+            top: 28px;
+            left: 28px;
+            z-index: 9000;
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 11px 20px;
+            border-radius: 100px;
+            background: rgba(0,0,0,0.88);
+            backdrop-filter: blur(24px);
+            border: 1.5px solid rgba(212, 175, 55, 0.28);
+            color: var(--gold-300);
+            font-weight: 700;
+            transition: all 380ms var(--ease-out-expo);
+            box-shadow: 0 10px 38px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08);
+        }
+
+        .variant-label:hover {
+            border-color: var(--gold-400);
+            background: rgba(0,0,0,0.96);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 14px 48px rgba(0,0,0,0.7), 0 0 0 1px rgba(212, 175, 55, 0.15);
+        }
+
+        /* Universal Keyframes */
+        @keyframes fade-slide-up {
+            from { opacity: 0; transform: translateY(32px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fade-slide-right {
+            from { opacity: 0; transform: translateX(-32px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes scale-in {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Professional scroll-triggered animations */
+        .feature-card,
+        .module-card,
+        #grid .card,
+        .metric,
+        .pillar {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: all 680ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .feature-card.visible,
+        .module-card.visible,
+        #grid .card.visible,
+        .metric.visible,
+        .pillar.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger delays for cards */
+        .feature-card:nth-child(1) { transition-delay: 0ms; }
+        .feature-card:nth-child(2) { transition-delay: 120ms; }
+        .feature-card:nth-child(3) { transition-delay: 240ms; }
+
+        #grid .card:nth-child(1) { transition-delay: 0ms; }
+        #grid .card:nth-child(2) { transition-delay: 140ms; }
+        #grid .card:nth-child(3) { transition-delay: 280ms; }
+
+        .metric:nth-child(1) { transition-delay: 0ms; }
+        .metric:nth-child(2) { transition-delay: 100ms; }
+        .metric:nth-child(3) { transition-delay: 200ms; }
+
+        .pillar:nth-child(1) { transition-delay: 0ms; }
+        .pillar:nth-child(2) { transition-delay: 150ms; }
+        .pillar:nth-child(3) { transition-delay: 300ms; }
+
+        /* Enhanced hover states */
+        .feature-card {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            background: linear-gradient(135deg, var(--gold-500), var(--gold-300));
+            opacity: 0;
+            transition: opacity 320ms ease;
+            z-index: -1;
+            filter: blur(12px);
+        }
+
+        .feature-card:hover::after {
+            opacity: 0.15;
+        }
+
+        #grid .card {
+            cursor: pointer;
+            perspective: 1000px;
+        }
+
+        #grid .card:hover {
+            transform: translateY(-6px) rotateX(2deg);
+        }
+
+        .pillar {
+            cursor: pointer;
+        }
+
+        .pillar:hover .pillar-icon {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           VARIANT 1: Minimalist Zen — Пустота как сила
+        ═══════════════════════════════════════════════════════ */
+        #zen {
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5vw;
+            position: relative;
+        }
+
+        #zen::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse 1400px 700px at 85% 15%, rgba(212, 175, 55, 0.08), transparent 60%),
+                radial-gradient(ellipse 900px 500px at 10% 80%, rgba(243, 229, 171, 0.04), transparent 55%);
+            animation: ambient-shift 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes ambient-shift {
+            0% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+
+        /* Floating particles */
+        #zen .particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        #zen .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: radial-gradient(circle, var(--gold-400), transparent);
+            border-radius: 50%;
+            opacity: 0;
+            animation: float-particle 15s ease-in-out infinite;
+        }
+
+        #zen .particle:nth-child(1) { left: 20%; animation-delay: 0s; }
+        #zen .particle:nth-child(2) { left: 40%; animation-delay: 3s; }
+        #zen .particle:nth-child(3) { left: 60%; animation-delay: 6s; }
+        #zen .particle:nth-child(4) { left: 80%; animation-delay: 9s; }
+        #zen .particle:nth-child(5) { left: 30%; animation-delay: 12s; }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-20vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        #zen .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        #zen .eyebrow {
+            font-size: 0.8rem;
+            letter-spacing: 0.32em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.45);
+            font-weight: 500;
+            margin-bottom: 56px;
+            position: relative;
+            opacity: 0;
+            animation: fade-slide-up 1.2s var(--ease-out-expo) 0.3s forwards;
+            padding-left: 72px;
+        }
+
+        #zen .eyebrow::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 56px;
+            height: 1px;
+            background: linear-gradient(to right, var(--gold-500), transparent);
+            transform: translateY(-50%);
+        }
+
+        #zen h1 {
+            font-family: var(--serif);
+            font-size: clamp(3.6rem, 8vw, 8rem);
+            line-height: 1.05;
+            font-weight: 400;
+            letter-spacing: -0.025em;
+            margin-bottom: 48px;
+            max-width: 920px;
+        }
+
+        #zen h1 span {
+            font-style: italic;
+            color: var(--gold-400);
+            font-weight: 400;
+        }
+
+        #zen .essence {
+            max-width: 560px;
+            font-size: 1.15rem;
+            line-height: 1.85;
+            color: rgba(255,255,255,0.68);
+            font-weight: 300;
+            margin-bottom: 64px;
+        }
+
+        #zen .cta-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        #zen .btn-primary {
+            padding: 18px 42px;
+            background: white;
+            color: #000;
+            border: none;
+            border-radius: 2px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 280ms cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #zen .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gold-500);
+            opacity: 0;
+            transition: opacity 280ms ease;
+        }
+
+        #zen .btn-primary:hover::before {
+            opacity: 1;
+        }
+
+        #zen .btn-primary span {
+            position: relative;
+            z-index: 1;
+        }
+
+        #zen .btn-secondary {
+            padding: 18px 0;
+            background: transparent;
+            color: rgba(255,255,255,0.88);
+            border: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(255,255,255,0.25);
+            transition: all 240ms ease;
+        }
+
+        #zen .btn-secondary:hover {
+            color: white;
+            border-bottom-color: var(--gold-500);
+        }
+
+        #zen .floating-badge {
+            position: absolute;
+            right: 8%;
+            bottom: 12%;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 1px solid rgba(212, 175, 55, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: rgba(0,0,0,0.45);
+            backdrop-filter: blur(20px);
+            animation: levitate 6s ease-in-out infinite;
+        }
+
+        #zen .floating-badge div {
+            font-size: 0.82rem;
+            line-height: 1.6;
+            letter-spacing: 0.08em;
+        }
+
+        #zen .floating-badge strong {
+            display: block;
+            color: var(--gold-400);
+            font-size: 2.2rem;
+            font-weight: 400;
+            margin-bottom: 4px;
+            font-family: var(--serif);
+        }
+
+        @keyframes levitate {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           VARIANT 2: Cinematic Split — Визуальная драма
+        ═══════════════════════════════════════════════════════ */
+        #cinematic {
+            background: #0D0D0D;
+            display: grid;
+            grid-template-columns: 5fr 7fr;
+            min-height: 100vh;
+        }
+
+        #cinematic .content-panel {
+            padding: clamp(48px, 8vh, 120px) clamp(32px, 5vw, 80px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: 
+                radial-gradient(ellipse 600px 800px at 0% 50%, rgba(212, 175, 55, 0.08), transparent 65%),
+                #000;
+            position: relative;
+        }
+
+        #cinematic .content-panel::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, 
+                transparent, 
+                rgba(212, 175, 55, 0.25) 30%, 
+                rgba(212, 175, 55, 0.25) 70%, 
+                transparent
+            );
+        }
+
+        #cinematic .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.75rem;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--gold-400);
+            font-weight: 500;
+            margin-bottom: 32px;
+        }
+
+        #cinematic .tag::before {
+            content: '';
+            width: 32px;
+            height: 1px;
+            background: var(--gold-500);
+        }
+
+        #cinematic h1 {
+            font-family: var(--serif);
+            font-size: clamp(2.8rem, 5vw, 5.4rem);
+            line-height: 1.12;
+            font-weight: 600;
+            margin-bottom: 28px;
+            letter-spacing: -0.02em;
+        }
+
+        #cinematic h1 .highlight {
+            display: block;
+            color: var(--gold-400);
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        #cinematic .subhead {
+            font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+            line-height: 1.7;
+            color: rgba(255,255,255,0.72);
+            font-weight: 300;
+            margin-bottom: 48px;
+            max-width: 480px;
+        }
+
+        #cinematic .features {
+            display: grid;
+            gap: 18px;
+            margin-bottom: 48px;
+        }
+
+        #cinematic .feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        #cinematic .feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.3rem;
+            transition: all 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        #cinematic .feature:hover .feature-icon {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: rgba(212, 175, 55, 0.35);
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        #cinematic .feature-text h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            letter-spacing: -0.01em;
+        }
+
+        #cinematic .feature-text p {
+            font-size: 0.92rem;
+            color: rgba(255,255,255,0.58);
+            line-height: 1.5;
+        }
+
+        #cinematic .visual-panel {
+            position: relative;
+            background: 
+                linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            overflow: hidden;
+        }
+
+        #cinematic .visual-panel::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle 800px at 65% 35%, rgba(212, 175, 55, 0.12), transparent 60%),
+                radial-gradient(circle 600px at 35% 75%, rgba(243, 229, 171, 0.06), transparent 55%);
+        }
+
+        #cinematic .frame {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70%;
+            height: 70%;
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            border-radius: 24px;
+            background: rgba(255,255,255,0.02);
+            backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: frame-pulse 6s ease-in-out infinite;
+        }
+
+        @keyframes frame-pulse {
+            0%, 100% { 
+                border-color: rgba(212, 175, 55, 0.22);
+                box-shadow: 0 0 40px rgba(212, 175, 55, 0.1);
+            }
+            50% { 
+                border-color: rgba(212, 175, 55, 0.35);
+                box-shadow: 0 0 80px rgba(212, 175, 55, 0.2);
+            }
+        }
+
+        #cinematic .frame::before {
+            content: '';
+            position: absolute;
+            inset: 24px;
+            border-radius: 16px;
+            border: 1px solid rgba(212, 175, 55, 0.12);
+            animation: frame-inner-pulse 6s ease-in-out infinite 0.5s;
+        }
+
+        @keyframes frame-inner-pulse {
+            0%, 100% { 
+                border-color: rgba(212, 175, 55, 0.12);
+            }
+            50% { 
+                border-color: rgba(212, 175, 55, 0.25);
+            }
+        }
+
+        #cinematic .frame-text {
+            text-align: center;
+            color: rgba(255,255,255,0.42);
+            font-size: 0.85rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           VARIANT 3: Premium Grid System — Архитектурная точность
+        ═══════════════════════════════════════════════════════ */
+        #grid {
+            background: #000;
+            padding: clamp(48px, 8vh, 96px) clamp(24px, 4vw, 64px);
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        #grid::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
+            background-size: 100px 100px;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        #grid .workspace {
+            max-width: 1280px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        #grid .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 88px;
+            gap: 40px;
+        }
+
+        #grid .number {
+            font-family: var(--serif);
+            font-size: 8rem;
+            line-height: 1;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(212, 175, 55, 0.25);
+            font-weight: 300;
+        }
+
+        #grid .title-group h1 {
+            font-family: var(--serif);
+            font-size: clamp(3rem, 5.5vw, 6.2rem);
+            line-height: 1.08;
+            font-weight: 500;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        #grid .title-group h1 em {
+            color: var(--gold-400);
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        #grid .title-group p {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: rgba(255,255,255,0.65);
+            max-width: 540px;
+            font-weight: 300;
+        }
+
+        #grid .main-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+            margin-bottom: 64px;
+        }
+
+        #grid .card {
+            grid-column: span 4;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 32px;
+            background: rgba(255,255,255,0.02);
+            transition: all 320ms cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #grid .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--gold-500), transparent);
+            opacity: 0;
+            transition: opacity 320ms ease;
+        }
+
+        #grid .card:hover {
+            border-color: rgba(212, 175, 55, 0.25);
+            background: rgba(255,255,255,0.04);
+            transform: translateY(-4px);
+        }
+
+        #grid .card:hover::before {
+            opacity: 1;
+        }
+
+        #grid .card-number {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            color: rgba(212, 175, 55, 0.65);
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        #grid .card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        #grid .card p {
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: rgba(255,255,255,0.62);
+            font-weight: 300;
+        }
+
+        #grid .action-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 32px 40px;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            background: rgba(255,255,255,0.02);
+        }
+
+        #grid .action-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+        }
+
+        #grid .stat {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        #grid .stat-value {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--gold-400);
+            font-family: var(--serif);
+        }
+
+        #grid .stat-label {
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.52);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           VARIANT 4: Storytelling Emotional — История и эмоция
+        ═══════════════════════════════════════════════════════ */
+        #story {
+            background: 
+                radial-gradient(ellipse 1400px 700px at 50% 30%, rgba(212, 175, 55, 0.06), transparent 60%),
+                #050505;
+            padding: clamp(64px, 10vh, 140px) clamp(24px, 5vw, 80px);
+            display: flex;
+            align-items: center;
+        }
+
+        #story .narrative {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        #story .opening {
+            max-width: 880px;
+            margin-bottom: 72px;
+        }
+
+        #story .quote-mark {
+            font-family: var(--serif);
+            font-size: 8rem;
+            line-height: 1;
+            color: rgba(212, 175, 55, 0.15);
+            margin-bottom: -40px;
+        }
+
+        #story .headline {
+            font-family: var(--serif);
+            font-size: clamp(2.6rem, 5vw, 5.8rem);
+            line-height: 1.25;
+            font-weight: 400;
+            margin-bottom: 32px;
+            letter-spacing: -0.015em;
+        }
+
+        #story .headline em {
+            color: var(--gold-400);
+            font-style: italic;
+        }
+
+        #story .story-lead {
+            font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+            line-height: 1.85;
+            color: rgba(255,255,255,0.72);
+            font-weight: 300;
+            margin-bottom: 56px;
+            max-width: 720px;
+        }
+
+        #story .pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-bottom: 72px;
+        }
+
+        #story .pillar {
+            position: relative;
+            padding: 36px 28px;
+            border-left: 2px solid rgba(212, 175, 55, 0.25);
+            transition: border-color 280ms ease;
+        }
+
+        #story .pillar:hover {
+            border-left-color: var(--gold-500);
+        }
+
+        #story .pillar-icon {
+            font-size: 2.4rem;
+            margin-bottom: 20px;
+            opacity: 0.85;
+            transition: all 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: inline-block;
+        }
+
+        #story .pillar h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        #story .pillar p {
+            font-size: 0.98rem;
+            line-height: 1.7;
+            color: rgba(255,255,255,0.62);
+            font-weight: 300;
+        }
+
+        #story .journey {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            padding: 48px;
+            border-radius: 24px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #story .journey::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: radial-gradient(circle 600px at 30% 50%, rgba(212, 175, 55, 0.08), transparent 60%);
+            pointer-events: none;
+        }
+
+        #story .journey-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        #story .journey-label {
+            font-size: 0.8rem;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--gold-400);
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        #story .journey h2 {
+            font-family: var(--serif);
+            font-size: 2.4rem;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        #story .journey p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: rgba(255,255,255,0.68);
+            margin-bottom: 32px;
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           VARIANT 5: Tech Futuristic — Будущее сейчас
+        ═══════════════════════════════════════════════════════ */
+        #tech {
+            background: #000;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 0 clamp(24px, 5vw, 80px);
+        }
+
+        #tech::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle 1000px at 20% 50%, rgba(212, 175, 55, 0.08), transparent 50%),
+                radial-gradient(circle 800px at 80% 50%, rgba(243, 229, 171, 0.05), transparent 50%);
+        }
+
+        #tech .interface {
+            max-width: 1240px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        #tech .hud {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        #tech .main-screen {
+            position: relative;
+        }
+
+        #tech .screen-frame {
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            border-radius: 20px;
+            padding: 48px;
+            background: 
+                linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+            backdrop-filter: blur(40px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #tech .screen-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold-400), transparent);
+            opacity: 0.6;
+        }
+
+        #tech .system-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 32px;
+            font-size: 0.7rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.52);
+            font-weight: 500;
+        }
+
+        #tech .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold-400);
+            box-shadow: 0 0 12px var(--gold-400);
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        #tech h1 {
+            font-family: var(--serif);
+            font-size: clamp(3rem, 5.5vw, 6rem);
+            line-height: 1.1;
+            font-weight: 500;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        #tech h1 span {
+            display: block;
+            background: linear-gradient(135deg, var(--gold-200), var(--gold-500));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        #tech .mission {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.68);
+            margin-bottom: 48px;
+            font-weight: 300;
+        }
+
+        #tech .metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        #tech .metric {
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 20px 18px;
+            background: rgba(255,255,255,0.02);
+            transition: all 340ms cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #tech .metric::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.08), transparent 60%);
+            opacity: 0;
+            transition: opacity 340ms ease;
+        }
+
+        #tech .metric:hover {
+            border-color: rgba(212, 175, 55, 0.35);
+            background: rgba(255,255,255,0.06);
+            transform: translateY(-4px);
+        }
+
+        #tech .metric:hover::before {
+            opacity: 1;
+        }
+
+        #tech .metric-value {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--gold-400);
+            margin-bottom: 6px;
+            font-family: var(--serif);
+            position: relative;
+            z-index: 1;
+        }
+
+        #tech .metric-label {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.52);
+            letter-spacing: 0.04em;
+        }
+
+        #tech .hologram {
+            position: relative;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 680ms cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        #tech .orbit {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 50%;
+            animation: rotate-slow 30s linear infinite;
+            filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.15));
+        }
+
+        #tech .orbit:nth-child(2) {
+            width: 300px;
+            height: 300px;
+            border-color: rgba(212, 175, 55, 0.10);
+            animation-duration: 40s;
+            animation-direction: reverse;
+        }
+
+        #tech .orbit:nth-child(3) {
+            width: 200px;
+            height: 200px;
+            border-color: rgba(212, 175, 55, 0.08);
+            animation-duration: 50s;
+        }
+        }
+
+        @keyframes rotate-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        #tech .core {
+            position: relative;
+            z-index: 10;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, var(--gold-200), var(--gold-500));
+            box-shadow: 
+                0 0 60px rgba(212, 175, 55, 0.5),
+                0 0 120px rgba(212, 175, 55, 0.3),
+                inset 0 0 40px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--serif);
+            font-size: 2.2rem;
+            color: #000;
+            font-weight: 600;
+            animation: hologram-pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes hologram-pulse {
+            0%, 100% { 
+                box-shadow: 
+                    0 0 60px rgba(212, 175, 55, 0.5),
+                    0 0 120px rgba(212, 175, 55, 0.3),
+                    inset 0 0 40px rgba(0,0,0,0.3);
+            }
+            50% { 
+                box-shadow: 
+                    0 0 80px rgba(212, 175, 55, 0.7),
+                    0 0 160px rgba(212, 175, 55, 0.4),
+                    inset 0 0 40px rgba(0,0,0,0.3);
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           Common Components
+        ═══════════════════════════════════════════════════════ */
+        .btn {
+            font-family: var(--sans);
+            cursor: pointer;
+            border: none;
+            font-size: 0.92rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            transition: all 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            transform: translate(-50%, -50%);
+            transition: width 600ms ease, height 600ms ease;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-fill {
+            padding: 18px 36px;
+            background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+            color: #000;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(212, 175, 55, 0.15);
+        }
+
+        .btn-fill:hover {
+            background: linear-gradient(135deg, var(--gold-400), var(--gold-300));
+            transform: translateY(-3px);
+            box-shadow: 0 16px 40px rgba(212, 175, 55, 0.35);
+        }
+
+        .btn-fill:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            padding: 18px 36px;
+            background: rgba(0,0,0,0.3);
+            color: white;
+            border: 1.5px solid rgba(212, 175, 55, 0.35);
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold-400);
+            background: rgba(212, 175, 55, 0.12);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-ghost {
+            padding: 18px 24px;
+            background: transparent;
+            color: rgba(255,255,255,0.82);
+            border-bottom: 2px solid rgba(255,255,255,0.22);
+            border-radius: 0;
+        }
+
+        .btn-ghost:hover {
+            color: white;
+            border-bottom-color: var(--gold-400);
+            padding-left: 32px;
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           Responsive
+        ═══════════════════════════════════════════════════════ */
+        @media (max-width: 1024px) {
+            #cinematic {
+                grid-template-columns: 1fr;
+            }
+            
+            #cinematic .visual-panel {
+                min-height: 400px;
+            }
+
+            #grid .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #grid .card {
+                grid-column: span 1;
+            }
+
+            #tech .hud {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            #tech .hologram {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #zen .floating-badge {
+                display: none;
+            }
+
+            #grid .header {
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            #grid .number {
+                font-size: 4rem;
+            }
+
+            #grid .action-bar {
+                flex-direction: column;
+                gap: 24px;
+                align-items: flex-start;
+            }
+
+            #grid .action-bar-left {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+
+            #story .pillars {
+                grid-template-columns: 1fr;
+            }
+
+            #story .journey {
+                padding: 32px 24px;
+            }
+
+            #tech .metrics {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ═══════════════════════════════════════════════════════
+         VARIANT 1: Minimalist Zen
+    ═══════════════════════════════════════════════════════ -->
+    <section id="zen">
+        <div class="label">01 — Minimalist Zen</div>
+        <div class="container">
+            <div class="eyebrow">Авторская программа 2025</div>
+            <h1>Возвращение <br>к <span>телу</span></h1>
+            <div class="essence">
+                Глубокая трансформация через осознанное прикосновение. 
+                Обучение методам телесной терапии для работы с психосоматикой 
+                и эмоциональными блоками.
+            </div>
+            <div class="cta-row">
+                <button class="btn-primary">
+                    <span>Начать обучение</span>
+                </button>
+                <button class="btn-secondary">Программа курса</button>
+            </div>
+        </div>
+        <div class="floating-badge">
+            <div>
+                <strong>6</strong>
+                недель<br>интенсива
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         VARIANT 2: Cinematic Split
+    ═══════════════════════════════════════════════════════ -->
+    <section id="cinematic">
+        <div class="label">02 — Cinematic</div>
+        <div class="content-panel">
+            <div class="tag">Курс сертификации</div>
+            <h1>
+                Телесная терапия
+                <span class="highlight">нового поколения</span>
+            </h1>
+            <div class="subhead">
+                Синтез древних практик и современных научных подходов 
+                для профессиональной работы с телом и психикой.
+            </div>
+            
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🎯</div>
+                    <div class="feature-text">
+                        <h3>Практический фокус</h3>
+                        <p>70% времени — отработка техник в парах и супервизия</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🧠</div>
+                    <div class="feature-text">
+                        <h3>Научная база</h3>
+                        <p>Нейробиология стресса и психосоматики</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🤝</div>
+                    <div class="feature-text">
+                        <h3>Этика и безопасность</h3>
+                        <p>Работа с границами и профилактика выгорания</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+                <button class="btn btn-fill">Записаться на курс</button>
+                <button class="btn btn-outline">Скачать программу</button>
+            </div>
+        </div>
+        <div class="visual-panel">
+            <div class="frame">
+                <div class="frame-text">Видео-презентация курса</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         VARIANT 3: Premium Grid
+    ═══════════════════════════════════════════════════════ -->
+    <section id="grid">
+        <div class="label">03 — Premium Grid</div>
+        <div class="workspace">
+            <div class="header">
+                <div class="number">03</div>
+                <div class="title-group">
+                    <h1>
+                        Мастерство <em>телесной</em> <br>терапии
+                    </h1>
+                    <p>
+                        Комплексная программа для специалистов помогающих профессий: 
+                        психологов, коучей, массажистов и всех, кто работает с телом.
+                    </p>
+                </div>
+            </div>
+
+            <div class="main-grid">
+                <div class="card">
+                    <div class="card-number">MODULE 01</div>
+                    <h3>Основы телесности</h3>
+                    <p>Анатомия эмоций, карта зажимов, диагностика паттернов напряжения</p>
+                </div>
+                <div class="card">
+                    <div class="card-number">MODULE 02</div>
+                    <h3>Протоколы работы</h3>
+                    <p>Мягкие техники освобождения, дыхательные практики, заземление</p>
+                </div>
+                <div class="card">
+                    <div class="card-number">MODULE 03</div>
+                    <h3>Интеграция опыта</h3>
+                    <p>Супервизия, работа с кейсами, построение личной практики</p>
+                </div>
+            </div>
+
+            <div class="action-bar">
+                <div class="action-bar-left">
+                    <div class="stat">
+                        <div class="stat-value">120</div>
+                        <div class="stat-label">часов обучения</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">24</div>
+                        <div class="stat-label">живых занятия</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">∞</div>
+                        <div class="stat-label">доступ к записям</div>
+                    </div>
+                </div>
+                <button class="btn btn-fill">Подать заявку</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         VARIANT 4: Storytelling
+    ═══════════════════════════════════════════════════════ -->
+    <section id="story">
+        <div class="label">04 — Storytelling</div>
+        <div class="narrative">
+            <div class="opening">
+                <div class="quote-mark">"</div>
+                <h1 class="headline">
+                    Тело помнит то, <em>что разум забыл</em>
+                </h1>
+                <div class="story-lead">
+                    Каждое прикосновение — это диалог. Каждое напряжение — невысказанная история. 
+                    Научитесь слышать язык тела и помогать людям освобождаться от того, 
+                    что держало их годами.
+                </div>
+            </div>
+
+            <div class="pillars">
+                <div class="pillar">
+                    <div class="pillar-icon">🌱</div>
+                    <h3>Присутствие</h3>
+                    <p>
+                        Развитие телесной осознанности и способности быть 
+                        полностью «здесь и сейчас» с клиентом
+                    </p>
+                </div>
+                <div class="pillar">
+                    <div class="pillar-icon">💫</div>
+                    <h3>Мастерство</h3>
+                    <p>
+                        Овладение техниками работы с зажимами, 
+                        блоками и психосоматическими паттернами
+                    </p>
+                </div>
+                <div class="pillar">
+                    <div class="pillar-icon">🕊️</div>
+                    <h3>Исцеление</h3>
+                    <p>
+                        Создание безопасного пространства для 
+                        глубинных трансформаций и освобождения
+                    </p>
+                </div>
+            </div>
+
+            <div class="journey">
+                <div class="journey-content">
+                    <div class="journey-label">Начните свой путь</div>
+                    <h2>От новичка до уверенного практика</h2>
+                    <p>
+                        12 недель структурированного обучения с поддержкой наставника, 
+                        практикой в малых группах и выходом на первых клиентов под супервизией.
+                    </p>
+                    <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+                        <button class="btn btn-fill">Забронировать место</button>
+                        <button class="btn btn-ghost">Узнать детали</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         VARIANT 5: Tech Futuristic
+    ═══════════════════════════════════════════════════════ -->
+    <section id="tech">
+        <div class="label">05 — Tech Futuristic</div>
+        <div class="interface">
+            <div class="hud">
+                <div class="main-screen">
+                    <div class="screen-frame">
+                        <div class="system-label">
+                            <div class="status-dot"></div>
+                            Платформа обучения активна
+                        </div>
+                        <h1>
+                            Телесная терапия
+                            <span>3.0</span>
+                        </h1>
+                        <div class="mission">
+                            Передовая образовательная платформа, где технологии 
+                            встречаются с древней мудростью тела. Интерактивное обучение, 
+                            VR-симуляции сессий и AI-ассистент для разбора кейсов.
+                        </div>
+                        <div class="metrics">
+                            <div class="metric">
+                                <div class="metric-value">500+</div>
+                                <div class="metric-label">Выпускников</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">4.9</div>
+                                <div class="metric-label">Рейтинг курса</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">98%</div>
+                                <div class="metric-label">Завершают курс</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 14px; margin-top: 40px; flex-wrap: wrap;">
+                            <button class="btn btn-fill">Начать обучение</button>
+                            <button class="btn btn-outline">Демо-доступ</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="hologram">
+                    <div class="orbit"></div>
+                    <div class="orbit"></div>
+                    <div class="orbit"></div>
+                    <div class="core">ТТ</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Navigation System -->
+    <div class="scroll-progress">
+        <div class="scroll-progress-bar"></div>
+    </div>
+
+    <div class="nav-system">
+        <a href="#zen" class="nav-dot active" data-label="Minimalist Zen"></a>
+        <a href="#cinematic" class="nav-dot" data-label="Cinematic Split"></a>
+        <a href="#grid" class="nav-dot" data-label="Premium Grid"></a>
+        <a href="#story" class="nav-dot" data-label="Storytelling"></a>
+        <a href="#tech" class="nav-dot" data-label="Tech Futuristic"></a>
+    </div>
+
+    <!-- Particles for Zen Variant -->
+    <script>
+        // Smooth scroll for navigation
+        document.querySelectorAll('.nav-dot').forEach(dot => {
+            dot.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(dot.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Update scroll progress and active navigation
+        function updateScrollProgress() {
+            const windowHeight = window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight - windowHeight;
+            const scrolled = window.scrollY;
+            const progress = (scrolled / documentHeight) * 100;
+            
+            document.querySelector('.scroll-progress-bar').style.width = progress + '%';
+            
+            // Update active navigation dot
+            const sections = document.querySelectorAll('section[id]');
+            const navDots = document.querySelectorAll('.nav-dot');
+            const label = document.querySelector('.variant-label');
+            
+            sections.forEach((section, index) => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= windowHeight / 2 && rect.bottom >= windowHeight / 2) {
+                    navDots.forEach(dot => dot.classList.remove('active'));
+                    if (navDots[index]) {
+                        navDots[index].classList.add('active');
+                        if (label) {
+                            label.textContent = navDots[index].getAttribute('data-label');
+                        }
+                    }
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateScrollProgress);
+        window.addEventListener('resize', updateScrollProgress);
+        updateScrollProgress();
+
+        // Particle system for Zen variant
+        function createParticles() {
+            const zenSection = document.querySelector('#zen .zen-content');
+            if (!zenSection) return;
+            
+            for (let i = 0; i < 8; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.cssText = `
+                    position: absolute;
+                    width: ${Math.random() * 6 + 2}px;
+                    height: ${Math.random() * 6 + 2}px;
+                    background: radial-gradient(circle, var(--gold-400), transparent);
+                    border-radius: 50%;
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                    opacity: ${Math.random() * 0.5 + 0.2};
+                    animation: float ${Math.random() * 15 + 10}s ease-in-out infinite;
+                    animation-delay: ${Math.random() * -20}s;
+                    pointer-events: none;
+                    filter: blur(1px);
+                `;
+                zenSection.appendChild(particle);
+            }
+        }
+
+        // Initialize particles
+        if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+            createParticles();
+        }
+
+        // Add parallax effect to hologram orbits
+        const hologram = document.querySelector('.hologram');
+        if (hologram) {
+            window.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth - 0.5) * 20;
+                const y = (e.clientY / window.innerHeight - 0.5) * 20;
+                hologram.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        }
+
+        // Animate stats on scroll into view
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and metrics
+        document.querySelectorAll('.feature-card, .module-card, .metric, .pillar').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>

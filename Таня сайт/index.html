@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Телесная терапия — Профессиональный практикум</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #030303;
+      --gold-50: #fefdf8;
+      --gold-100: #fdf8e3;
+      --gold-200: #f9eec3;
+      --gold-300: #f3e09a;
+      --gold-400: #e9cb67;
+      --gold-500: #d4af37;
+      --gold-600: #b8942d;
+      --gold-700: #967524;
+      --gold-800: #7a5f1f;
+      --gold-900: #654e1c;
+      --text: #f8f8f8;
+      --muted: rgba(255,255,255,0.68);
+      --stroke: rgba(255,255,255,0.07);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', system-ui, sans-serif;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       Hero Section — Architectural Asymmetry
+    ═══════════════════════════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      background: 
+        radial-gradient(ellipse 1200px 800px at 15% 25%, rgba(212, 175, 55, 0.08), transparent 55%),
+        radial-gradient(ellipse 800px 600px at 85% 75%, rgba(243, 224, 154, 0.04), transparent 50%),
+        linear-gradient(135deg, #040404 0%, #0a0a0a 100%);
+    }
+
+    /* Professional grid */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.08) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 120% 120% at 50% 50%, black 30%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 120% 120% at 50% 50%, black 30%, transparent 80%);
+      opacity: 1;
+      pointer-events: none;
+    }
+
+    /* Spotlight animation */
+    .hero-spotlight {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .spotlight-beam {
+      position: absolute;
+      width: 800px;
+      height: 1200px;
+      background: conic-gradient(
+        from 180deg at 50% 0%,
+        transparent 0deg,
+        rgba(212, 175, 55, 0.15) 12deg,
+        rgba(243, 224, 154, 0.35) 25deg,
+        rgba(212, 175, 55, 0.15) 38deg,
+        transparent 50deg
+      );
+      top: -30%;
+      left: 15%;
+      transform-origin: top center;
+      animation: spotlight-sweep 10s ease-in-out infinite;
+      filter: blur(30px);
+    }
+
+    .spotlight-beam-2 {
+      position: absolute;
+      width: 700px;
+      height: 1000px;
+      background: conic-gradient(
+        from 180deg at 50% 0%,
+        transparent 0deg,
+        rgba(255, 255, 255, 0.08) 8deg,
+        rgba(212, 175, 55, 0.25) 20deg,
+        rgba(255, 255, 255, 0.08) 32deg,
+        transparent 40deg
+      );
+      top: -25%;
+      right: 25%;
+      transform-origin: top center;
+      animation: spotlight-sweep-2 13s ease-in-out infinite;
+      animation-delay: -4s;
+      filter: blur(35px);
+    }
+
+    .spotlight-beam-3 {
+      position: absolute;
+      width: 500px;
+      height: 800px;
+      background: conic-gradient(
+        from 180deg at 50% 0%,
+        transparent 0deg,
+        rgba(212, 175, 55, 0.12) 10deg,
+        rgba(255, 245, 200, 0.2) 18deg,
+        rgba(212, 175, 55, 0.12) 26deg,
+        transparent 36deg
+      );
+      top: -20%;
+      left: 55%;
+      transform-origin: top center;
+      animation: spotlight-sweep-3 8s ease-in-out infinite;
+      animation-delay: -2s;
+      filter: blur(25px);
+    }
+
+    @keyframes spotlight-sweep {
+      0%, 100% {
+        transform: rotate(-30deg);
+        opacity: 0.8;
+      }
+      50% {
+        transform: rotate(30deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes spotlight-sweep-2 {
+      0%, 100% {
+        transform: rotate(25deg);
+        opacity: 0.6;
+      }
+      50% {
+        transform: rotate(-25deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes spotlight-sweep-3 {
+      0%, 100% {
+        transform: rotate(-15deg);
+        opacity: 0.5;
+      }
+      50% {
+        transform: rotate(20deg);
+        opacity: 0.9;
+      }
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: 30%;
+      width: 1px;
+      height: 140%;
+      background: linear-gradient(180deg, transparent, rgba(212, 175, 55, 0.15), transparent);
+      transform: rotate(15deg);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 10%;
+      right: 45%;
+      width: 1px;
+      height: 80%;
+      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+      transform: rotate(15deg);
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(48px, 8vw, 120px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+      margin-bottom: 32px;
+      width: fit-content;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-500);
+      box-shadow: 0 0 12px var(--gold-500);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    /* Mobile photo wrapper */
+    .hero-photo-mobile-wrap {
+      display: none;
+      position: relative;
+      width: 100%;
+      max-width: 280px;
+      margin: 24px auto 28px;
+    }
+
+    /* Mobile photo (hidden on desktop) */
+    .hero-photo-mobile {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/5;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      box-shadow: 0 0 60px rgba(212, 175, 55, 0.08);
+    }
+
+    .hero-photo-mobile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 42% 25%;
+      filter: saturate(0.88) contrast(1.08) brightness(0.95);
+    }
+
+    .hero-photo-mobile::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 85% 65% at 58% 22%, rgba(212, 175, 55, 0.08), transparent 60%),
+        linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.25) 100%);
+      pointer-events: none;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.8); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .hero-headline {
+      font-family: var(--serif);
+      font-size: clamp(3.2rem, 5.5vw, 5.8rem);
+      line-height: 1.04;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      margin: 0 0 28px;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--gold-400);
+      position: relative;
+    }
+
+    .hero-headline em::after {
+      content: '';
+      position: absolute;
+      bottom: 0.1em;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold-500), transparent);
+      opacity: 0.4;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      line-height: 1.75;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .btn {
+      font-family: var(--sans);
+      cursor: pointer;
+      border: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      transition: all 320ms var(--ease-elastic);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-gold {
+      padding: 18px 38px;
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+      color: #0a0a0a;
+      border-radius: 12px;
+      box-shadow: 
+        0 4px 20px rgba(212, 175, 55, 0.25),
+        0 12px 40px rgba(212, 175, 55, 0.15);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-3px);
+      box-shadow: 
+        0 8px 28px rgba(212, 175, 55, 0.35),
+        0 20px 60px rgba(212, 175, 55, 0.25);
+    }
+
+    .btn-line {
+      padding: 18px 32px;
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+    }
+
+    .btn-line:hover {
+      border-color: var(--gold-500);
+      color: var(--gold-300);
+      background: rgba(212, 175, 55, 0.05);
+    }
+
+    .hero-metrics {
+      display: flex;
+      gap: 36px;
+      padding-top: 32px;
+      border-top: 1px solid var(--stroke);
+    }
+
+    .hero-metric {
+      display: grid;
+      gap: 4px;
+    }
+
+    .hero-metric-value {
+      font-family: var(--serif);
+      font-size: 2.4rem;
+      font-weight: 500;
+      color: var(--gold-400);
+      line-height: 1;
+    }
+
+    .hero-metric-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .hero-right {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px;
+    }
+
+    .hero-visual {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 3/4;
+    }
+
+    .hero-frame {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 24px;
+      overflow: hidden;
+      background: 
+        linear-gradient(145deg, rgba(255,255,255,0.03), rgba(0,0,0,0.2));
+      backdrop-filter: blur(20px);
+      animation: frame-glow 8s ease-in-out infinite;
+    }
+
+    @keyframes frame-glow {
+      0%, 100% { 
+        box-shadow: 0 0 60px rgba(212, 175, 55, 0.08);
+        border-color: rgba(212, 175, 55, 0.18);
+      }
+      50% { 
+        box-shadow: 0 0 100px rgba(212, 175, 55, 0.15);
+        border-color: rgba(212, 175, 55, 0.3);
+      }
+    }
+
+    .hero-frame::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 0deg, transparent, rgba(212, 175, 55, 0.08), transparent 30%);
+      animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate {
+      to { transform: rotate(360deg); }
+    }
+
+    .hero-frame-inner {
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 32px;
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 42% 30%;
+      display: block;
+      filter: saturate(0.88) contrast(1.08) brightness(0.95);
+    }
+
+    .hero-photo-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 85% 65% at 58% 22%, rgba(212, 175, 55, 0.08), transparent 60%),
+        linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.25) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-photo-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-family: var(--serif);
+      font-size: 4.5rem;
+      font-weight: 400;
+      color: var(--gold-400);
+      line-height: 1;
+      text-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+      opacity: 1;
+      transition: opacity 280ms ease;
+      pointer-events: none;
+    }
+
+    .hero-frame.photo-loaded .hero-photo-fallback {
+      opacity: 0;
+    }
+
+    .hero-frame-text {
+      font-size: 0.78rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .hero-float-card {
+      position: absolute;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .hero-float-card.top-right {
+      top: 10%;
+      right: -5%;
+      animation-delay: -2s;
+    }
+
+    .hero-float-card.bottom-left {
+      bottom: 15%;
+      left: -10%;
+      animation-delay: -4s;
+    }
+
+    .hero-float-card strong {
+      display: block;
+      font-size: 1.3rem;
+      color: var(--gold-300);
+      margin-bottom: 4px;
+    }
+
+    .hero-float-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero-left {
+        padding: clamp(40px, 6vw, 64px) clamp(20px, 5vw, 48px);
+      }
+
+      .hero-right {
+        display: none;
+      }
+
+      .hero-photo-mobile-wrap {
+        display: block;
+      }
+
+      .hero-float-card {
+        position: absolute;
+        z-index: 10;
+        padding: 12px 16px;
+        font-size: 0.88rem;
+      }
+
+      .hero-float-card strong {
+        font-size: 1.05rem;
+      }
+
+      .hero-float-card span {
+        font-size: 0.76rem;
+      }
+
+      .hero-float-card.top-right {
+        top: -10px;
+        right: -10px;
+        animation-delay: -2s;
+      }
+
+      .hero-float-card.bottom-left {
+        bottom: -10px;
+        left: -10px;
+        animation-delay: -4s;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-rows: auto auto;
+      }
+
+      .hero-left {
+        padding: 32px 20px;
+        text-align: center;
+        align-items: center;
+      }
+
+      .hero-badge {
+        font-size: 0.68rem;
+        padding: 8px 14px;
+        margin-bottom: 24px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-headline {
+        font-size: clamp(3.2rem, 12vw, 4.5rem);
+        margin-bottom: 20px;
+        line-height: 1.1;
+      }
+
+      .hero-sub {
+        font-size: 1rem;
+        margin-bottom: 32px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 36px;
+        width: 100%;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .btn-gold,
+      .btn-line {
+        width: 100%;
+        justify-content: center;
+        display: flex;
+      }
+
+      .hero-metrics {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 24px 28px;
+        padding-top: 24px;
+        justify-content: center;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-metric-value {
+        font-size: 2rem;
+      }
+
+      .hero-metric-label {
+        font-size: 0.8rem;
+      }
+
+      .hero-right {
+        padding: 24px 20px 40px;
+        min-height: 320px;
+      }
+
+      .hero-visual {
+        max-width: 100%;
+        aspect-ratio: 4/5;
+      }
+
+      .hero-frame-text {
+        font-size: 0.72rem;
+        letter-spacing: 0.24em;
+      }
+
+      .hero-photo {
+        object-position: 42% 25%;
+      }
+
+      /* Hide grid and spotlight on mobile for performance */
+      .hero-grid {
+        opacity: 0.5;
+      }
+
+      .hero-spotlight {
+        opacity: 0.6;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-left {
+        padding: 24px 16px;
+      }
+
+      .hero-headline {
+        font-size: clamp(2.8rem, 11vw, 3.8rem);
+      }
+
+      .hero-sub {
+        font-size: 0.95rem;
+      }
+
+      .hero-metrics {
+        gap: 20px;
+      }
+
+      .hero-metric {
+        flex: 1 1 calc(50% - 10px);
+      }
+
+      .hero-right {
+        padding: 20px 16px 32px;
+        min-height: 280px;
+      }
+
+      .btn-gold,
+      .btn-line {
+        padding: 16px 28px;
+        font-size: 0.88rem;
+      }
+
+      .hero-float-card {
+        padding: 10px 14px;
+        font-size: 0.84rem;
+      }
+
+      .hero-float-card strong {
+        font-size: 0.98rem;
+      }
+
+      .hero-float-card span {
+        font-size: 0.72rem;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-grid"></div>
+    
+    <div class="hero-spotlight">
+      <div class="spotlight-beam"></div>
+      <div class="spotlight-beam-2"></div>
+      <div class="spotlight-beam-3"></div>
+    </div>
+
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span>Новый поток · Февраль 2025</span>
+      </div>
+      <h1 class="hero-headline">
+        Танцевально-<br>
+        двигательный<br>
+        <em>терапевт</em>
+      </h1>
+      
+      <div class="hero-photo-mobile-wrap">
+        <div class="hero-photo-mobile">
+          <img
+            src="./Gemini_Generated_Image_c83dflc83dflc83d.png"
+            alt="Образ курса телесной терапии"
+            loading="eager"
+          />
+        </div>
+        
+        <div class="hero-float-card top-right">
+          <strong>15+</strong>
+          <span>экспертов-кураторов</span>
+        </div>
+        <div class="hero-float-card bottom-left">
+          <strong>Live</strong>
+          <span>демонстрации сессий</span>
+        </div>
+      </div>
+      
+      <p class="hero-sub">
+        Премиальная программа для практиков, которые хотят выстроить 
+        глубокую, этичную и устойчивую практику. 90 дней интенсива 
+        с живыми разборами, супервизиями и личным сопровождением.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-gold">Забронировать место</button>
+        <button class="btn btn-line">Смотреть программу</button>
+      </div>
+      <div class="hero-metrics">
+        <div class="hero-metric">
+          <div class="hero-metric-value">184</div>
+          <div class="hero-metric-label">часа практики</div>
+        </div>
+        <div class="hero-metric">
+          <div class="hero-metric-value">97%</div>
+          <div class="hero-metric-label">до результата</div>
+        </div>
+        <div class="hero-metric">
+          <div class="hero-metric-value">4.9</div>
+          <div class="hero-metric-label">рейтинг выпускников</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-visual">
+        <div class="hero-frame">
+          <img
+            class="hero-photo"
+            src="./Gemini_Generated_Image_c83dflc83dflc83d.png"
+            alt="Образ курса телесной терапии"
+            loading="eager"
+            decoding="async"
+            onload="this.parentElement.classList.add('photo-loaded')"
+            onerror="this.style.display='none'"
+          />
+          <div class="hero-photo-overlay"></div>
+          <div class="hero-photo-fallback">TT</div>
+          <div class="hero-frame-inner">
+            <div class="hero-frame-text">Телесный Терапевт</div>
+          </div>
+        </div>
+        <div class="hero-float-card top-right">
+          <strong>15+</strong>
+          <span>экспертов-кураторов</span>
+        </div>
+        <div class="hero-float-card bottom-left">
+          <strong>Live</strong>
+          <span>демонстрации сессий</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
